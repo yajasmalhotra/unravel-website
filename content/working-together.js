@@ -1,4 +1,22 @@
 // Owner-edited working-together copy from writing block 64289.
+export const CONSULTATION_PREP = {
+  id: 'consultation-prep',
+  label: 'BEFORE THE CALL',
+  title: 'How to prepare for your free consultation',
+  paragraphs: [
+    'If you’re unsure what to say, you can think through these three prompts beforehand. You can keep any notes to yourself and share what feels useful on the call.'
+  ],
+  items: [
+    '<strong>One moment you’d like help with.</strong> Think of a recent situation and what it made harder to do. A sentence is enough to begin.',
+    '<strong>What happened next.</strong> Did you check, ask somebody, put something off or spend time trying to work it out in your head? Share only what you feel comfortable bringing up.',
+    '<strong>One question for me.</strong> You might ask what a first paid session involves, whether we can work around limited privacy at home, or what to check with your insurer.'
+  ],
+  after: [
+    'You can bring a concern without having a confirmed diagnosis. The consultation is about counselling fit and practical questions. A formal assessment or a written diagnostic report falls outside what the call provides. If you need either, or you’re looking for a different level of support, we can talk about what kind of service to look for.',
+    '<a href="/low-cost-counselling-bc/">See session fees and insurance information</a> before deciding.'
+  ]
+};
+
 export const WORKING_TOGETHER = [
   {
     "title": "Your free 20-minute consultation",

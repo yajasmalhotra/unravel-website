@@ -113,9 +113,7 @@ function pageSchema(page) {
     webpage.mainEntity = { '@id': service['@id'] };
   }
 
-  // Marks up the questions already visible on the home page. This no longer earns
-  // a FAQ rich result for most sites, but it keeps the answers machine-readable
-  // for AI Overviews and assistants quoting the practice.
+  // Describe only the questions and answer text shown on the homepage.
   if (page.path === '/' && FAQ.length) {
     graph.push({
       '@type': 'FAQPage',
@@ -125,12 +123,6 @@ function pageSchema(page) {
   }
 
   return { '@context': 'https://schema.org', '@graph': graph };
-}
-
-// Renders the home-page question cards from the same entries as FAQPage, so the
-// visible copy and the markup cannot drift apart.
-function faqCards() {
-  return `<div class="wrap faq-cards">${FAQ.map(item => `<article><h3>${esc(item.question)}</h3><p>${esc(item.answer)}${item.link ? ` <a href="${esc(item.link[1])}">${esc(item.link[0])}</a>` : ''}</p></article>`).join('')}</div>`;
 }
 
 function setElement(html, expression, element) {
@@ -194,7 +186,6 @@ export async function buildSiteContent() {
       if (!html.includes('/care-guide.css')) html = html.replace(/<\/head>/i, '<link rel="stylesheet" href="/care-guide.css">\n</head>');
     }
     if (page.path === '/') html = html.replace(/<ul class="credentials-list"[^>]*>[\s\S]*?<\/ul>/, `<ul class="credentials-list">${Object.values(TRAINING).map(training => `<li>${esc(training.short)}</li>`).join('')}</ul>`);
-    if (page.path === '/') html = html.replace(/<!-- faq:start -->[\s\S]*?<!-- faq:end -->/, `<!-- faq:start -->${faqCards()}<!-- faq:end -->`);
     if (page.path === '/counsellor/') html = html.replace(/<!-- training-details:start -->[\s\S]*?<!-- training-details:end -->/, `<!-- training-details:start --><div class="training-list">${Object.values(TRAINING).map(training => `<article><h3>${esc(training.title)}</h3><p><a href="${esc(training.source)}">${esc(training.provider)}</a> · ${esc(training.trainers)}</p><p>${esc(training.detail)}</p></article>`).join('')}</div><!-- training-details:end -->`);
     await writeIfChanged(file, syncPage(html, page));
   }

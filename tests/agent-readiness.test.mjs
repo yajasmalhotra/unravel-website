@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import test from 'node:test';
 import markdownHandler from '../api/markdown.js';
+import { BOOKING_URL } from '../site-routes.js';
 import {
   getMarkdownNotFound,
   getMarkdownPage,
@@ -71,7 +72,94 @@ test('Markdown responses include the correct media type and cache variance', asy
   assert.equal(response.statusCode, 200);
   assert.equal(response.headers.get('content-type'), 'text/markdown; charset=utf-8');
   assert.equal(response.headers.get('vary'), VARY_HEADER);
-  assert.match(String(response.body), /^# About Unravel Counselling/);
+  assert.match(String(response.body), /^# What to expect from counselling at Unravel\./);
+});
+
+test('editorial pages share their visible additions and contextual links with agents', async () => {
+  const samples = {
+    '/': [
+      ['Follow this example across two ERP appointments', '/erp-therapy-bc/#email-example'],
+      ['Prepare for the free consultation', '/about/#consultation-prep'],
+      ['Read an example about faith and OCD', '/ocd-therapy-vancouver/#culture-and-family'],
+      ['See an example of ACT in a session', '/act-therapy-bc/#act-in-sessions'],
+      ['You’ll need to be physically in British Columbia when we meet.'],
+      ['What does counselling cost, and can I use my benefits?']
+    ],
+    '/about/': [
+      ['How to prepare for your free consultation'],
+      ['You can keep any notes to yourself'],
+      ['The consultation is about counselling fit and practical questions.']
+    ],
+    '/erp-therapy-bc/': [
+      ['In one appointment, agree what needs checking'],
+      ['What does your job require you to check before you send this kind of email?'],
+      ['At the next appointment, find out where the checking went'],
+      ['A work detail changes.'],
+      ['The checking moves into their head.'],
+      ['Sometimes the plan itself starts to feel like a rule.'],
+      ['What we review after you try an ERP step'],
+      ['You can bring what you remember.'],
+      ['Paid sessions are live, one-to-one video appointments.'],
+      ['See the options for counselling, formal assessment and other support', '/ocd-therapy-vancouver/#ocd-care-options'],
+      ['What does ERP therapy cost?'],
+      ['CAD $145 for 50 minutes'],
+      ['CAD $190 for 90 minutes']
+    ],
+    '/ocd-therapy-vancouver/': [
+      ['When reassurance only helps for a moment'],
+      ['If a planned step feels too hard'],
+      ['Follow an example across two ERP appointments', '/erp-therapy-bc/#email-example'],
+      ['When doubt gets tangled up in a daily prayer'],
+      ['In this example, someone’s evening prayer'],
+      ['What kind of OCD care are you looking for?'],
+      ['prepare for the free consultation', '/about/#consultation-prep'],
+      ['Questions to ask when choosing an OCD therapist'],
+      ['counsellor profile lists my education, training and current professional status', '/counsellor/#training'],
+      ['Can I use my benefits for OCD counselling?'],
+      ['CAD $145'],
+      ['CAD $190']
+    ],
+    '/act-therapy-bc/': [
+      ['When you want to help and also need a break'],
+      ['At the next appointment, ask how it went'],
+      ['We could set the exercise aside and talk through the choice in ordinary language.'],
+      ['What acceptance means when something needs to change'],
+      ['You can notice a thought without agreeing with it.'],
+      ['broader review of mental and behavioural health studies'],
+      ['See an example of how an ERP plan can change', '/erp-therapy-bc/#email-example'],
+      ['cognitive behavioural therapy (CBT)'],
+      ['Paid sessions are live, one-to-one video appointments.'],
+      ['physically in British Columbia when we meet'],
+      ['The six processes of ACT in everyday language'],
+      ['Read about my training and professional status', '/counsellor/#training'],
+      ['Prepare for the free consultation', '/about/#consultation-prep'],
+      ['CAD $145 for 50 minutes'],
+      ['CAD $190 for 90 minutes']
+    ]
+  };
+
+  for (const [route, entries] of Object.entries(samples)) {
+    const html = await readProjectFile(route === '/' ? 'index.html' : `public${route}index.html`);
+    const response = await invokeMarkdownHandler({ pathname: route });
+    assert.equal(response.statusCode, 200);
+    if (route !== '/about/') {
+      const exampleLabel = /\b(?:fictional|fuctional) examples?\b/i;
+      assert.doesNotMatch(html, exampleLabel, `${route}: HTML uses the requested example wording`);
+      assert.doesNotMatch(response.body, exampleLabel, `${route}: Markdown uses the requested example wording`);
+    }
+    assert.ok(html.includes(BOOKING_URL) && response.body.includes(BOOKING_URL), `${route}: both versions expose the official booking link`);
+    for (const [text, href] of entries) {
+      assert.ok(html.includes(text), `${route}: HTML includes "${text}"`);
+      assert.ok(response.body.includes(text), `${route}: Markdown includes "${text}"`);
+      if (href) {
+        assert.ok(html.includes(`href="${href}"`));
+        assert.ok(response.body.includes(`[${text}](https://unravelcounselling.com${href})`));
+        const [page, fragment] = href.split('#');
+        const destination = await readProjectFile(`public${page}index.html`);
+        assert.ok(destination.includes(`id="${fragment}"`));
+      }
+    }
+  }
 });
 
 test('agent 404 and 406 responses use real error statuses', async () => {

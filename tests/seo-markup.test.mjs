@@ -28,7 +28,7 @@ test('home page questions are marked up from the same source as the visible copy
 
   const cards = html.match(/<!-- faq:start -->([\s\S]*?)<!-- faq:end -->/);
   assert.ok(cards, 'the visible question cards are rendered from content, not hand-maintained');
-  assert.equal((cards[1].match(/<article>/g) || []).length, FAQ.length, 'every visible card is described by the markup');
+  assert.equal((cards[1].match(/<details>/g) || []).length, FAQ.length, 'every visible card is described by the markup');
 
   FAQ.forEach((item, index) => {
     const question = faq.mainEntity[index];
@@ -36,7 +36,7 @@ test('home page questions are marked up from the same source as the visible copy
     assert.equal(question.name, item.question);
     assert.equal(question.acceptedAnswer['@type'], 'Answer');
     assert.equal(question.acceptedAnswer.text, item.answer);
-    assert.ok(cards[1].includes(`<h3>${item.question}</h3>`), `${item.question}: question is visible on the page`);
+    assert.ok(cards[1].includes(`<summary>${item.question}</summary>`), `${item.question}: question is visible on the page`);
     assert.ok(decode(cards[1]).includes(item.answer), `${item.question}: answer text matches what a visitor reads`);
     if (item.link) assert.ok(cards[1].includes(`href="${item.link[1]}"`), `${item.question}: links to ${item.link[1]}`);
   });
@@ -120,7 +120,7 @@ test('the sitemap reports a real modification date for every listed page', () =>
 // credential may be asserted in structured data before it is actually held.
 // Delete the pattern for a credential once the owner confirms it.
 test('structured data claims no registration or certification the practice does not hold', () => {
-  const forbidden = /EMDR[- ]certified|licensed counsellor|Registered Clinical Counsellor|\bRCC\b|hasCredential|alumniOf/i;
+  const forbidden = /EMDR[- ]certified|(?<!pre-)\blicensed counsellor|Registered Clinical Counsellor|\bRCC\b|hasCredential|alumniOf/i;
   for (const path of CORE_PATHS) {
     const raw = decode(read(path).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     assert.doesNotMatch(raw, forbidden, `${path}: no unheld credential in structured data`);

@@ -1,23 +1,18 @@
-// Questions shown in the homepage "Practical details" section, and the source for
-// the matching FAQPage structured data. Text is copied from the visible page so
-// the markup describes what a visitor actually reads; `answer` stays plain text
-// for the schema and `link` is rendered only in the HTML.
-// Keep this file and the visible section in step — tests/site-structure.test.mjs
-// asserts the rendered cards match these entries exactly.
+// The homepage and its FAQPage data share these question and answer strings.
 export const FAQ = Object.freeze([
   Object.freeze({
-    question: 'Who are sessions for?',
-    answer: 'Unravel offers virtual counselling to adults aged 18 and over who are located in British Columbia at the time of care, including Vancouver.',
+    question: 'Can I reach out without a diagnosis?',
+    answer: 'Yes. You can share what’s been difficult and what you’d like help with, even if you’re unsure what to call it. We can talk about whether the counselling I offer fits what you’re looking for.',
     link: null
   }),
   Object.freeze({
-    question: 'What does counselling cost?',
-    answer: 'Individual sessions are CAD $145 for 50 minutes; extended sessions are CAD $190 for 90 minutes. Limited reduced-fee places may be available.',
-    link: Object.freeze(['Explore fees.', '/low-cost-counselling-bc/'])
+    question: 'What does ERP look like over video?',
+    answer: 'We can use video to talk through a situation from your day, agree on a step and review what you notice. Depending on the plan, we might practise together during the call or agree on something to try between sessions. You’ll need to be physically in British Columbia at the time of your session. If you’re concerned about privacy or the video format, we can talk about that during the consultation.',
+    link: Object.freeze(['Read about ERP counselling', '/erp-therapy-bc/'])
   }),
   Object.freeze({
-    question: 'What happens in the consultation?',
-    answer: 'We talk for 20 minutes by phone or video about what you want help with, how I might work with you and practical questions. The consultation is free.',
-    link: null
+    question: 'What does counselling cost, and can I use my benefits?',
+    answer: 'Sessions are CAD $145 for 50 minutes or CAD $190 for 90 minutes. Limited reduced-fee places may be available. Before booking a paid session, ask your insurer if your plan reimburses sessions with a pre-licensed counsellor and what documentation it requires.',
+    link: Object.freeze(['See fees and insurance details', '/low-cost-counselling-bc/'])
   })
 ]);
