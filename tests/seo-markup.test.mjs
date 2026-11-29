@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { PAGES } from '../content/site-pages.js';
 import { FAQ } from '../content/faq.js';
-import { PAGE_PATHS, PRACTICE, SITE_ORIGIN, publishedPosts } from '../site-routes.js';
+import { BOOKING_URL, PAGE_PATHS, PRACTICE, SITE_ORIGIN, publishedPosts } from '../site-routes.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const fileFor = path => path === '/' ? `${root}index.html` : `${root}public${path}index.html`;
@@ -55,7 +55,7 @@ test('pages describing bookable care expose Service markup quoting the published
     assert.equal(service.provider['@id'], `${SITE_ORIGIN}/#organization`);
     assert.equal(service.areaServed.name, PRACTICE.areaServed);
     assert.equal(service.audience.suggestedMinAge, PRACTICE.minimumAge);
-    assert.equal(service.availableChannel.serviceLocation.name, 'Online');
+    assert.equal(service.availableChannel.serviceUrl, BOOKING_URL);
     // The markup may only quote what the practice actually charges.
     assert.deepEqual(
       service.offers.map(offer => [offer.price, offer.priceCurrency]),
@@ -129,10 +129,11 @@ test('structured data claims no registration or certification the practice does 
 
 test('the practice is linked to its other public presences, and the footer corroborates them', () => {
   const social = Object.entries(PRACTICE.social);
-  const expected = [...social.map(([, href]) => href), ...PRACTICE.directories];
   for (const path of CORE_PATHS) {
     const organization = nodeOfType(path, 'Organization');
-    for (const href of expected) assert.ok(organization.sameAs?.includes(href), `${path}: sameAs includes ${href}`);
+    assert.deepEqual(organization.sameAs, Object.values(PRACTICE.social));
+    assert.deepEqual(nodeOfType(path, 'Person').sameAs, PRACTICE.counsellorProfiles);
+    assert.equal(organization.contactPoint?.areaServed.name, PRACTICE.telephone ? PRACTICE.areaServed : undefined);
     assert.deepEqual(
       organization.identifier,
       { '@type': 'PropertyValue', propertyID: 'Google Knowledge Graph MID', value: PRACTICE.knowledgeGraphMid },

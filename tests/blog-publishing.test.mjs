@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { POSTS } from '../content/blog/posts.js';
-import { PAGE_PATHS, publishedPosts, SITE_ORIGIN } from '../site-routes.js';
+import { COUNSELLOR_ID, PAGE_PATHS, publishedPosts, SITE_ORIGIN } from '../site-routes.js';
 import { validatePosts } from '../scripts/build-site-content.mjs';
 import { articleCollection, articleHtml, COLLECTION_START, COLLECTION_END } from '../scripts/blog-layout.mjs';
 import { addLocalDraftPreview } from '../scripts/local-draft-preview.mjs';
@@ -108,7 +108,19 @@ test('released articles are indexable and connected across the actual site outpu
     assert.doesNotMatch(html, /data-review-article|Clinical review pending|noindex|\/review\/blog\//);
     assert.ok(html.includes(`rel="canonical" href="${url}"`), pathname);
     assert.ok(html.includes(`<time datetime="${post.publishedAt}">`), pathname);
-    const schema = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1])).find(item => item['@type'] === 'BlogPosting');
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+    const schema = blocks.find(item => item['@type'] === 'BlogPosting');
+    const breadcrumbs = blocks.find(item => item['@type'] === 'BreadcrumbList');
+    assert.deepEqual(breadcrumbs.itemListElement.map(item => [item.position, item.item]), [
+      [1, SITE_ORIGIN + '/'], [2, SITE_ORIGIN + '/blog/'], [3, url]
+    ]);
+    assert.equal(schema.author['@id'], COUNSELLOR_ID);
+    if (html.includes('<picture')) {
+      const image = new URL(schema.image);
+      assert.equal(image.origin, SITE_ORIGIN);
+      assert.ok(existsSync(new URL('public' + image.pathname, root)));
+      assert.ok(html.includes(image.pathname), pathname);
+    }
     assert.equal(schema?.datePublished, post.publishedAt, pathname);
     assert.equal(schema?.mainEntityOfPage, url, pathname);
     assert.equal(schema?.author?.name, 'Theekshitha Vadladi', pathname);

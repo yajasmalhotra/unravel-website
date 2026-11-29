@@ -6,7 +6,7 @@ import { FAQ } from '../content/faq.js';
 import { TRAINING } from '../content/training.js';
 import { carePageMain } from './care-page-layout.mjs';
 import { homePageMain, practicePageMain } from './rewrite-layout.mjs';
-import { BOOKING_URL, PAGE_PATHS, PRACTICE, REDIRECTS, RETIRED_PATHS, SITE_ORIGIN, publishedPosts, vercelRedirects, vercelMarkdownRoutes, vercelCanonicalHostRoute } from '../site-routes.js';
+import { BOOKING_URL, COUNSELLOR_ID, PAGE_PATHS, PRACTICE, REDIRECTS, RETIRED_PATHS, SITE_ORIGIN, publishedPosts, vercelRedirects, vercelMarkdownRoutes, vercelCanonicalHostRoute } from '../site-routes.js';
 import { documentHead, escapeHtml as esc, siteFooter, siteHeader } from './site-layout.mjs';
 import { articleCollection, articleHtml, COLLECTION_START, COLLECTION_END } from './blog-layout.mjs';
 import { themeHubHtml } from './theme-hub.mjs';
@@ -74,8 +74,9 @@ function blogIndex() {
 }
 
 function pageSchema(page) {
-  const organization = { '@type': 'Organization', '@id': `${SITE_ORIGIN}/#organization`, name: PRACTICE.name, url: `${SITE_ORIGIN}/`, email: PRACTICE.email, areaServed: { '@type': 'AdministrativeArea', name: PRACTICE.areaServed }, founder: { '@id': `${SITE_ORIGIN}/counsellor/#person` } };
-  const sameAs = [...Object.values(PRACTICE.social), ...PRACTICE.directories];
+  const organization = { '@type': 'Organization', '@id': `${SITE_ORIGIN}/#organization`, name: PRACTICE.name, url: `${SITE_ORIGIN}/`, email: PRACTICE.email, areaServed: { '@type': 'AdministrativeArea', name: PRACTICE.areaServed }, founder: { '@id': COUNSELLOR_ID } };
+  organization.logo = `${SITE_ORIGIN}/assets/unravel-logo.webp`;
+  const sameAs = Object.values(PRACTICE.social);
   if (sameAs.length) organization.sameAs = sameAs;
   if (PRACTICE.knowledgeGraphMid) organization.identifier = { '@type': 'PropertyValue', propertyID: 'Google Knowledge Graph MID', value: PRACTICE.knowledgeGraphMid };
   // A telephone is asserted only once it exists in site-routes.js. LocalBusiness
@@ -83,9 +84,11 @@ function pageSchema(page) {
   // those results, and a half-populated local entity is worse than none.
   if (PRACTICE.telephone) {
     organization.telephone = PRACTICE.telephone;
-    organization.contactPoint = { '@type': 'ContactPoint', contactType: 'customer support', telephone: PRACTICE.telephone, email: PRACTICE.email, availableLanguage: 'en', areaServed: 'CA' };
+    organization.contactPoint = { '@type': 'ContactPoint', contactType: 'customer support', telephone: PRACTICE.telephone, email: PRACTICE.email, availableLanguage: 'en', areaServed: organization.areaServed };
   }
-  const person = { '@type': 'Person', '@id': `${SITE_ORIGIN}/counsellor/#person`, name: 'Theekshitha Vadladi', jobTitle: 'Mental health counsellor', url: `${SITE_ORIGIN}/counsellor/`, worksFor: { '@id': organization['@id'] }, memberOf: PRACTICE.memberships.map(name => ({ '@type': 'Organization', name })), knowsAbout: ['Obsessive-compulsive disorder', 'Exposure and Response Prevention', 'Anxiety disorders', 'Acceptance and Commitment Therapy', 'EMDR'] };
+  const person = { '@type': 'Person', '@id': COUNSELLOR_ID, name: 'Theekshitha Vadladi', jobTitle: 'Mental health counsellor', url: `${SITE_ORIGIN}/counsellor/`, worksFor: { '@id': organization['@id'] }, memberOf: PRACTICE.memberships.map(name => ({ '@type': 'Organization', name })), knowsAbout: ['Obsessive-compulsive disorder', 'Exposure and Response Prevention', 'Anxiety disorders', 'Acceptance and Commitment Therapy', 'EMDR'] };
+  person.sameAs = PRACTICE.counsellorProfiles;
+  person.image = `${SITE_ORIGIN}/therapist-headshot-840.webp`;
   const type = page.path === '/about/' ? 'AboutPage' : page.path === '/contact/' ? 'ContactPage' : page.path === '/counsellor/' ? 'ProfilePage' : page.path === '/blog/' ? 'CollectionPage' : 'WebPage';
   const webpage = { '@type': type, '@id': `${SITE_ORIGIN}${page.path}#webpage`, name: page.title, description: page.description, url: `${SITE_ORIGIN}${page.path}`, inLanguage: 'en-CA', isPartOf: { '@id': `${SITE_ORIGIN}/#website` }, about: { '@id': organization['@id'] }, ...(type === 'ProfilePage' ? { mainEntity: { '@id': person['@id'] } } : {}) };
   if (CARE_PAGES[page.path]?.authorVoice) webpage.author = { '@id': person['@id'] };
@@ -106,7 +109,7 @@ function pageSchema(page) {
       provider: { '@id': organization['@id'] },
       areaServed: { '@type': 'AdministrativeArea', name: PRACTICE.areaServed },
       audience: { '@type': 'PeopleAudience', suggestedMinAge: PRACTICE.minimumAge },
-      availableChannel: { '@type': 'ServiceChannel', serviceLocation: { '@type': 'Place', name: 'Online' }, availableLanguage: 'en' },
+      availableChannel: { '@type': 'ServiceChannel', serviceUrl: BOOKING_URL, availableLanguage: 'en' },
       offers: PRACTICE.sessions.map(session => ({ '@type': 'Offer', name: `${session.name} · ${session.minutes} minutes`, price: session.price, priceCurrency: PRACTICE.currency }))
     };
     graph.push(service);

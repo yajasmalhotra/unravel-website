@@ -1,6 +1,7 @@
 (() => {
-  const { id, section } = document.currentScript.dataset;
+  const { id, clarityId, section } = document.currentScript.dataset;
   const key = 'unravel-analytics-consent';
+  const allowed = clarityId ? (id ? 'allow-ga-clarity' : 'allow-clarity') : 'allow';
   let preference;
   try { preference = localStorage.getItem(key); } catch { /* Storage can be disabled. */ }
   let started = false;
@@ -12,9 +13,12 @@
   const panel = document.createElement('section');
   panel.setAttribute('aria-label', 'Analytics preferences');
   panel.className = 'uc-analytics';
-  panel.innerHTML = '<p>Allow Google Analytics to use cookies to measure visits across site sections and clicks to book or contact us?</p><button type="button" data-choice="allow">Allow</button> <button type="button" data-choice="decline">Decline</button>';
+  const tools = [];
+  if (id) tools.push('Google Analytics to measure section visits and contact clicks');
+  if (clarityId) tools.push('Microsoft Clarity to record page views, clicks and scrolling for heatmaps and session replay');
+  panel.innerHTML = '<p>Allow ' + tools.join(' and ') + ' using analytics cookies?</p><button type="button" data-choice="allow">Allow</button> <button type="button" data-choice="decline">Decline</button>';
   document.body.append(panel);
-  panel.hidden = preference === 'allow' || preference === 'decline';
+  panel.hidden = preference === allowed || preference === 'decline';
   settings.onclick = () => {
     panel.hidden = false;
     panel.querySelector('button').focus();
@@ -25,6 +29,17 @@
   function start() {
     if (started) return;
     started = true;
+    if (clarityId) {
+      window.clarity = window.clarity || function () {
+        (window.clarity.q = window.clarity.q || []).push(arguments);
+      };
+      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.clarity.ms/tag/' + clarityId;
+      document.head.append(script);
+    }
+    if (!id) return;
     tag('consent', 'default', {
       analytics_storage: 'granted', ad_storage: 'denied',
       ad_user_data: 'denied', ad_personalization: 'denied'
@@ -41,13 +56,16 @@
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
     document.head.append(script);
   }
-  if (preference === 'allow') start();
+  if (preference === allowed) start();
 
   function disable() {
-    window['ga-disable-' + id] = true;
+    if (id) window['ga-disable-' + id] = true;
+    if (clarityId && window.clarity) {
+      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+    }
     for (const item of document.cookie.split(';')) {
       const name = item.trim().split('=')[0];
-      if (name === '_ga' || name.startsWith('_ga_')) {
+      if (name === '_ga' || name.startsWith('_ga_') || name === '_clck' || name === '_clsk') {
         document.cookie = name + '=; Max-Age=0; Path=/';
         document.cookie = name + '=; Max-Age=0; Path=/; Domain=' + location.hostname;
       }
@@ -56,20 +74,23 @@
   panel.onclick = event => {
     const choice = event.target.dataset.choice;
     if (!choice) return;
-    preference = choice;
-    try { localStorage.setItem(key, choice); } catch { /* Apply to this page only. */ }
+    preference = choice === 'allow' ? allowed : 'decline';
+    try { localStorage.setItem(key, preference); } catch { /* Apply to this page only. */ }
     panel.hidden = true;
     settings.focus({ preventScroll: true });
     if (choice === 'allow') {
-      window['ga-disable-' + id] = false;
+      if (id) window['ga-disable-' + id] = false;
       start();
-    } else disable();
+    } else {
+      disable();
+      if (started && clarityId) location.reload();
+    }
   };
   window.addEventListener('storage', event => {
     if (event.key === key || event.key === null) location.reload();
   });
   document.addEventListener('click', event => {
-    if (preference !== 'allow') return;
+    if (!id || preference !== allowed) return;
     const link = event.target.closest?.('a[href]');
     if (!link) return;
     let action;

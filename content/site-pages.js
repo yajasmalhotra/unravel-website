@@ -379,13 +379,13 @@ export const PAGES = [
     "description": "How Unravel Counselling handles website and initial email enquiries, with information about linked booking services and where to ask privacy questions.",
     "h1": "Your privacy matters.",
     "summary": "This notice explains how Unravel Counselling handles information sent through this website or by initial email enquiry.",
-    "detail": "An initial email may include your name, email address and message. Enquiry information is used to reply and discuss next steps. Please avoid sending urgent or highly sensitive clinical details by email. The intake process provides additional privacy and consent information. Linked services have their own privacy practices. Contact theekshitha@unravelcounselling.com with privacy questions.",
+    "detail": "An initial email may include your name, email address and message. Enquiry information is used to reply and discuss next steps. Please avoid sending urgent or highly sensitive clinical details by email. The intake process provides additional privacy and consent information. With your permission, Google Analytics measures section visits and contact clicks, and Microsoft Clarity records page views and interactions for heatmaps and session replays. You can change your choice in Analytics preferences. Linked services have their own privacy practices. Contact theekshitha@unravelcounselling.com with privacy questions.",
     "links": [
       [
         "Contact Unravel Counselling",
         "/contact/"
       ]
     ],
-    "lastModified": "2026-11-05"
+    "lastModified": "2026-11-29"
   }
 ];
