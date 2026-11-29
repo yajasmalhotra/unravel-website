@@ -2,6 +2,7 @@ import { PAGES } from './content/site-pages.js';
 import { POSTS } from './content/blog/posts.js';
 
 export const SITE_ORIGIN = 'https://unravelcounselling.com';
+export const COUNSELLOR_ID = `${SITE_ORIGIN}/counsellor/#person`;
 export const BOOKING_URL = 'https://unravelcounselling.janeapp.com/#staff_member/1';
 
 // Verified practice facts. Contact details and fees published on the site or in
@@ -32,7 +33,7 @@ export const PRACTICE = Object.freeze({
   social: Object.freeze({
     Instagram: 'https://www.instagram.com/unravelcounselling/'
   }),
-  directories: Object.freeze([
+  counsellorProfiles: Object.freeze([
     'https://www.psychologytoday.com/ca/therapists/theekshitha-vadladi-vancouver-bc/1667166'
   ]),
   sessions: Object.freeze([

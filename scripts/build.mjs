@@ -21,7 +21,8 @@ try {
   if (result.status !== 0) process.exitCode = result.status ?? 1;
   else {
     const measurementId = process.env.GA4_MEASUREMENT_ID ?? (process.env.VERCEL_ENV === 'production' ? 'G-JZV4JX9L19' : '');
-    await addAnalytics(stage, measurementId);
+    const clarityId = process.env.CLARITY_PROJECT_ID ?? (process.env.VERCEL_ENV === 'production' ? 'zlguog63og' : '');
+    await addAnalytics(stage, measurementId, clarityId);
     if (process.argv.includes('--review-drafts')) {
       const manifest = await addLocalDraftPreview(stage);
       console.log(`Prepared ${manifest.paths.length} local-only article drafts; production discovery files exclude them.`);
