@@ -20,7 +20,7 @@ try {
   if (result.error) throw result.error;
   if (result.status !== 0) process.exitCode = result.status ?? 1;
   else {
-    const measurementId = process.env.GA4_MEASUREMENT_ID ?? (process.env.VERCEL_ENV === 'production' ? 'G-JZV4JX9L19' : '');
+    const measurementId = process.env.GA4_MEASUREMENT_ID ?? (process.env.VERCEL_ENV === 'production' ? 'G-2T144KW27W' : '');
     const clarityId = process.env.CLARITY_PROJECT_ID ?? (process.env.VERCEL_ENV === 'production' ? 'zlguog63og' : '');
     await addAnalytics(stage, measurementId, clarityId);
     if (process.argv.includes('--review-drafts')) {
