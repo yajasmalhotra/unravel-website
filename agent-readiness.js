@@ -1,7 +1,9 @@
 import { PAGES } from './content/site-pages.js';
 import { CARE_PAGES } from './content/care-pages.js';
 import { TRAINING } from './content/training.js';
-import { publishedPosts, pagePath } from './site-routes.js';
+import { SITE_ORIGIN, publishedPosts, pagePath } from './site-routes.js';
+import { carePageMain } from './scripts/care-page-layout.mjs';
+import { homePageMain, practicePageMain } from './scripts/rewrite-layout.mjs';
 
 export const VARY_HEADER = 'Accept, Accept-Encoding';
 const PAGE_CONTENT = Object.fromEntries([
@@ -28,6 +30,43 @@ function careGuideMarkdown(care) {
     return `## ${section.heading}\n\n${section.paragraphs.map(textFromHtml).join('\n\n')}${completed}${section.items?.length ? `\n\n${section.items.map(item => `- ${textFromHtml(item)}`).join('\n')}` : ''}`;
   });
   return `## ${care.intro}\n\n${care.introParagraphs.map(textFromHtml).join('\n\n')}\n\n${sections.join('\n\n')}\n\n## ${care.stepsHeading}\n\n${care.steps.map(([heading, text]) => `### ${heading}\n\n${text}`).join('\n\n')}\n\n## Fees and format\n\nFree consultation: 20 minutes, phone or video. Individual session: CAD $145 for 50 minutes. Extended individual session: CAD $190 for 90 minutes. Limited reduced-fee places depend on availability. Adults 18+, virtual, physically located in BC during sessions.\n\n## Common questions\n\n${care.faqs.map(([question, answer]) => `### ${question}\n\n${textFromHtml(answer)}`).join('\n\n')}`;
+}
+
+const editorialPages = {
+  '/': homePageMain,
+  '/about/': practicePageMain,
+  '/act-therapy-bc/': path => carePageMain(CARE_PAGES[path], path),
+  '/erp-therapy-bc/': path => carePageMain(CARE_PAGES[path], path),
+  '/ocd-therapy-vancouver/': path => carePageMain(CARE_PAGES[path], path)
+};
+
+const entities = { amp: '&', quot: '"', '#39': "'", lt: '<', gt: '>', nbsp: ' ' };
+const decodeHtml = text => text.replace(/&(amp|quot|#39|lt|gt|nbsp);/g, (_, name) => entities[name]);
+
+// These pages use our static main templates, with a fixed set of prose elements.
+// Keep headings, questions, sources and contextual links in the text response.
+function editorialMarkdown(markup, path) {
+  const heading = markup.match(/<h1\b[^>]*>([^<]+)<\/h1>/)[1];
+  const blocks = { h2: '## ', h3: '### ', summary: '### ', p: '', dt: '**', dd: '', li: '- ' };
+  const body = markup
+    .replace(/<(picture|nav|h1)\b[^>]*>[\s\S]*?<\/\1>/g, '')
+    .replace(/<(p|span) class="rw-kicker">[^<]*<\/\1>/g, '')
+    .replace(/<\/a>\s*(?=<a\b)/g, '</a>\n\n')
+    .replace(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g, (_, href, html) => {
+      const label = decodeHtml(html.replace(/<[^>]+>/g, '').trim());
+      const url = new URL(decodeHtml(href), SITE_ORIGIN + path);
+      return label ? '[' + label + '](' + url.href + ')' : '';
+    })
+    .replace(/<(h2|h3|summary|p|dt|dd|li)\b[^>]*>/g, (_, tag) => '\n\n' + blocks[tag])
+    .replace(/<\/dt>/g, '**')
+    .replace(/<\/(h2|h3|summary|p|dd|li|article|div|section)>/g, '\n\n')
+    .replace(/<strong>([^<]+)<\/strong>/g, '**$1**')
+    .replace(/<!--[^]*?-->|<[^>]+>/g, '')
+    .replace(/^[ \t]+|[ \t]+$/gm, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
+  return '# ' + decodeHtml(heading) + '\n\n' + decodeHtml(body) + '\n';
 }
 
 function articleMarkdown(post) {
@@ -78,6 +117,7 @@ export function getMarkdownPage(pathname) {
   const path = normalizePagePath(pathname);
   const page = PAGE_CONTENT[path];
   if (!page) return null;
+  if (editorialPages[path]) return editorialMarkdown(editorialPages[path](path), path);
 
   const links = page.links.map(([label, path]) => `- [${label}](${new URL(path, 'https://unravelcounselling.com').href})`).join('\n');
   const article = publishedPosts.find(post => path === `/blog/${post.slug}/`);
