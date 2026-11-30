@@ -264,3 +264,14 @@ test('the HTML 404 contains recovery links and is not masked by an app-shell rew
   assert.match(getMarkdownNotFound(), /^# Page not found/);
   assert.ok(!config.rewrites.some((rewrite) => rewrite.source === '/:path*' && !rewrite.has));
 });
+
+test('preview serves discovery files and static assets with a trailing separator on its root', async () => {
+  const { routingMiddleware } = await import('../scripts/preview-routing.mjs');
+  const { fileURLToPath } = await import('node:url');
+  const handler = routingMiddleware({ publicRoot: fileURLToPath(new URL('../public/', import.meta.url)) });
+  for (const url of ['/llms.txt', '/sitemap.xml', '/assets/unravel-logo.webp', '/art-sources.html']) {
+    let served = false;
+    await handler({ url, headers: {} }, { setHeader() {} }, () => { served = true; });
+    assert.equal(served, true, url);
+  }
+});

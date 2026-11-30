@@ -1,4 +1,5 @@
 import { artwork, articleArtwork } from './artwork.mjs';
+import { organizationSchema } from './organization-schema.mjs';
 import { PAGES } from '../content/site-pages.js';
 import { POSTS } from '../content/blog/posts.js';
 import { BOOKING_URL, COUNSELLOR_ID, SITE_ORIGIN } from '../site-routes.js';
@@ -42,7 +43,7 @@ export function articleHtml(post, { review = false } = {}) {
     ...(post.modifiedAt ? { dateModified: post.modifiedAt } : {}),
     ...(art ? { image: `${SITE_ORIGIN}/assets/art/${art}-1200.webp` } : {}),
     author: { '@type': 'Person', '@id': COUNSELLOR_ID, name: 'Theekshitha Vadladi', url: `${SITE_ORIGIN}/counsellor/` },
-    publisher: { '@type': 'Organization', '@id': `${SITE_ORIGIN}/#organization`, name: 'Unravel Counselling', url: `${SITE_ORIGIN}/` },
+    publisher: organizationSchema(),
     mainEntityOfPage: url
   };
   const breadcrumbs = {

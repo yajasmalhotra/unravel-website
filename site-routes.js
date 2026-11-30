@@ -13,6 +13,9 @@ export const BOOKING_URL = 'https://unravelcounselling.janeapp.com/#staff_member
 // everywhere rather than emitting an unverified one.
 export const PRACTICE = Object.freeze({
   name: 'Unravel Counselling',
+  description: 'Unravel Counselling offers online OCD and anxiety counselling for adults aged 18 and over who are physically in British Columbia at the time of their session.',
+  // Public business locality. Session eligibility is province-wide (areaServed).
+  address: Object.freeze({ addressLocality: 'Vancouver', addressRegion: 'BC', addressCountry: 'CA' }),
   email: 'theekshitha@unravelcounselling.com',
   telephone: '+18254357577',
   areaServed: 'British Columbia',

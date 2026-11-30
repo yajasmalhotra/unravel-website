@@ -3,6 +3,7 @@ import { PAGES } from '../content/site-pages.js';
 import { POSTS } from '../content/blog/posts.js';
 import { CARE_PAGES } from '../content/care-pages.js';
 import { FAQ } from '../content/faq.js';
+import { organizationSchema } from './organization-schema.mjs';
 import { TRAINING } from '../content/training.js';
 import { carePageMain } from './care-page-layout.mjs';
 import { homePageMain, practicePageMain } from './rewrite-layout.mjs';
@@ -74,18 +75,7 @@ function blogIndex() {
 }
 
 function pageSchema(page) {
-  const organization = { '@type': 'Organization', '@id': `${SITE_ORIGIN}/#organization`, name: PRACTICE.name, url: `${SITE_ORIGIN}/`, email: PRACTICE.email, areaServed: { '@type': 'AdministrativeArea', name: PRACTICE.areaServed }, founder: { '@id': COUNSELLOR_ID } };
-  organization.logo = `${SITE_ORIGIN}/assets/unravel-logo.webp`;
-  const sameAs = Object.values(PRACTICE.social);
-  if (sameAs.length) organization.sameAs = sameAs;
-  if (PRACTICE.knowledgeGraphMid) organization.identifier = { '@type': 'PropertyValue', propertyID: 'Google Knowledge Graph MID', value: PRACTICE.knowledgeGraphMid };
-  // A telephone is asserted only once it exists in site-routes.js. LocalBusiness
-  // is deliberately not emitted: Google requires a published physical address for
-  // those results, and a half-populated local entity is worse than none.
-  if (PRACTICE.telephone) {
-    organization.telephone = PRACTICE.telephone;
-    organization.contactPoint = { '@type': 'ContactPoint', contactType: 'customer support', telephone: PRACTICE.telephone, email: PRACTICE.email, availableLanguage: 'en', areaServed: organization.areaServed };
-  }
+  const organization = organizationSchema();
   const person = { '@type': 'Person', '@id': COUNSELLOR_ID, name: 'Theekshitha Vadladi', jobTitle: 'Mental health counsellor', url: `${SITE_ORIGIN}/counsellor/`, worksFor: { '@id': organization['@id'] }, memberOf: PRACTICE.memberships.map(name => ({ '@type': 'Organization', name })), knowsAbout: ['Obsessive-compulsive disorder', 'Exposure and Response Prevention', 'Anxiety disorders', 'Acceptance and Commitment Therapy', 'EMDR'] };
   person.sameAs = PRACTICE.counsellorProfiles;
   person.image = `${SITE_ORIGIN}/therapist-headshot-840.webp`;
@@ -206,7 +196,34 @@ export async function buildSiteContent() {
     return `  <url><loc>${SITE_ORIGIN}${path}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`;
   }).join('\n')}\n</urlset>\n`;
   await writeIfChanged('public/sitemap.xml', sitemap);
-  await writeIfChanged('public/llms.txt', `# Unravel Counselling\n\nVirtual OCD and anxiety counselling for adults aged 18+ in British Columbia. ACT is the main modality, with ERP for OCD and EMDR for anxiety and trauma where appropriate.\n\nRequest a page representation with Accept: text/markdown. Care guides include their explanatory sections and questions; other core pages provide concise summaries.\n\n${PAGES.map(page => `- [${page.h1}](${SITE_ORIGIN}${page.path})`).join('\n')}\n${publishedPosts.map(post => `- [${post.title}](${SITE_ORIGIN}/blog/${post.slug}/)`).join('\n')}\n- [Care guides and page summaries](${SITE_ORIGIN}/llms-full.txt)\n`);
+  const agentIndex = `# ${PRACTICE.name}
+
+> ${PRACTICE.description}
+
+ACT is the main therapeutic framework. The practice uses ERP for OCD and offers EMDR for anxiety and trauma where appropriate.
+
+Request a linked page with HTTP GET and the header \`Accept: text/markdown\` for its Markdown representation. Use the canonical page URL as the source when sharing information.
+
+## When to use this
+
+- [OCD counselling](${SITE_ORIGIN}/ocd-therapy-vancouver/): Check service fit when an adult in British Columbia asks about intrusive thoughts, reassurance seeking, or ERP for OCD.
+- [Anxiety counselling](${SITE_ORIGIN}/anxiety-counselling-bc/): Look up online support for ongoing worry and avoidance, including ACT-based counselling.
+- [Fees and eligibility](${SITE_ORIGIN}/low-cost-counselling-bc/): Check current fees, reduced-fee options and insurance questions before referring someone.
+- [Consultation and booking](${SITE_ORIGIN}/contact/): For someone ready to enquire, share the public booking link on this page so they can choose their own free 20-minute consultation.
+
+## Practice and care guides
+
+${PAGES.map(page => `- [${page.h1}](${SITE_ORIGIN}${page.path})`).join('\n')}
+
+## Articles
+
+${publishedPosts.map(post => `- [${post.title}](${SITE_ORIGIN}/blog/${post.slug}/)`).join('\n')}
+
+## Optional
+
+- [Care guides and page summaries](${SITE_ORIGIN}/llms-full.txt): Read the combined Markdown guide in one request.
+`;
+  await writeIfChanged('public/llms.txt', agentIndex);
   const config = JSON.parse(await readFile(new URL('vercel.json', root), 'utf8'));
   config.redirects = vercelRedirects();
   config.routes = [vercelCanonicalHostRoute(), ...vercelMarkdownRoutes(), ...(config.routes || []).filter(route => !route.dest?.startsWith('/api/markdown') && !(route.status === 308 && route.headers?.Location === `${SITE_ORIGIN}/$1` && route.has?.some(condition => condition.type === 'host' && condition.value === 'www.unravelcounselling.com')))];

@@ -48,3 +48,27 @@ test('every agent route supports GET and bodyless HEAD with correct headers', as
     }
   }
 });
+
+test('llms.txt explains when and how to use the supported public resources', async () => {
+  const index = await read('public/llms.txt');
+  assert.match(index, /^# Unravel Counselling\n\n> [^\n]+\n/);
+  assert.match(index, /HTTP GET[^\n]*`Accept: text\/markdown`/);
+  const sections = index.split(/^## /m).slice(1);
+  assert.equal(sections[0].split('\n')[0], 'When to use this');
+  const validPaths = new Set([...PUBLIC_PAGE_PATHS, '/llms-full.txt']);
+  for (const section of sections) {
+    const entries = section.trim().split('\n').slice(1).filter(Boolean);
+    assert.ok(entries.length > 0);
+    for (const line of entries) {
+      const link = line.match(/^- \[[^\]]+\]\((https:\/\/unravelcounselling\.com\/[^)]*)\)(?:: .+)?$/);
+      assert.ok(link, line);
+      assert.ok(validPaths.has(new URL(link[1]).pathname), line);
+    }
+  }
+  for (const [path, purpose] of [
+    ['/ocd-therapy-vancouver/', 'ERP'], ['/anxiety-counselling-bc/', 'worry'],
+    ['/low-cost-counselling-bc/', 'fees'], ['/contact/', 'consultation']
+  ]) {
+    assert.ok(sections[0].split('\n').some(line => line.includes(path) && line.includes(purpose)), path);
+  }
+});

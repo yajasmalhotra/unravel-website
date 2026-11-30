@@ -175,3 +175,22 @@ test('MA completion is qualified and does not become an awarded credential', () 
   assert.match(guide, /degree conferral (?:is )?pending/i, 'machine summary preserves pending conferral');
   assert.doesNotMatch(guide, conferred, 'machine summary must not imply degree conferral');
 });
+
+test('the practice and article publisher describe the same online practice and confirmed locality', () => {
+  const home = nodeOfType('/', 'Organization');
+  for (const path of PAGE_PATHS) {
+    const schema = jsonLd(path);
+    const org = schema['@type'] === 'BlogPosting' ? schema.publisher : nodeOfType(path, 'Organization');
+    assert.deepEqual(org, home, path);
+    assert.deepEqual(org.address, {
+      '@type': 'PostalAddress', addressLocality: 'Vancouver', addressRegion: 'BC', addressCountry: 'CA'
+    });
+    assert.match(org.description, /online OCD and anxiety counselling for adults/);
+    assert.match(org.description, /physically in British Columbia at the time of their session/);
+    assert.equal(org.areaServed.name, 'British Columbia');
+    assert.equal(org.contactPoint['@type'], 'ContactPoint');
+    assert.equal(org.contactPoint.email, PRACTICE.email);
+    assert.equal(org.contactPoint.telephone, PRACTICE.telephone);
+    assert.ok(org.contactPoint.contactType);
+  }
+});
