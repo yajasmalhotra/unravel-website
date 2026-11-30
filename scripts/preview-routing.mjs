@@ -3,7 +3,8 @@ import path from 'node:path';
 import { PAGE_PATHS, redirectFor } from '../site-routes.js';
 import { getMarkdownNotFound, getMarkdownPage, negotiateRepresentation, VARY_HEADER } from '../agent-readiness.js';
 
-export function routingMiddleware({ publicRoot }) {
+export function routingMiddleware({ publicRoot: directory }) {
+  const publicRoot = path.resolve(directory);
   return async (request, response, next) => {
     const url = new URL(request.url || '/', `http://${request.headers.host || 'localhost'}`);
     const pathname = url.pathname;

@@ -1,8 +1,19 @@
 # Unravel Counselling
 
-Virtual OCD and anxiety counselling for adults aged 18+ in British Columbia. ACT is the main modality, with ERP for OCD and EMDR for anxiety and trauma where appropriate.
+> Unravel Counselling offers online OCD and anxiety counselling for adults aged 18 and over who are physically in British Columbia at the time of their session.
 
-Request a page representation with Accept: text/markdown. Care guides include their explanatory sections and questions; other core pages provide concise summaries.
+ACT is the main therapeutic framework. The practice uses ERP for OCD and offers EMDR for anxiety and trauma where appropriate.
+
+Request a linked page with HTTP GET and the header `Accept: text/markdown` for its Markdown representation. Use the canonical page URL as the source when sharing information.
+
+## When to use this
+
+- [OCD counselling](https://unravelcounselling.com/ocd-therapy-vancouver/): Check service fit when an adult in British Columbia asks about intrusive thoughts, reassurance seeking, or ERP for OCD.
+- [Anxiety counselling](https://unravelcounselling.com/anxiety-counselling-bc/): Look up online support for ongoing worry and avoidance, including ACT-based counselling.
+- [Fees and eligibility](https://unravelcounselling.com/low-cost-counselling-bc/): Check current fees, reduced-fee options and insurance questions before referring someone.
+- [Consultation and booking](https://unravelcounselling.com/contact/): For someone ready to enquire, share the public booking link on this page so they can choose their own free 20-minute consultation.
+
+## Practice and care guides
 
 - [Online counselling for OCD and anxiety](https://unravelcounselling.com/)
 - [Online OCD therapy in Vancouver](https://unravelcounselling.com/ocd-therapy-vancouver/)
@@ -17,8 +28,14 @@ Request a page representation with Accept: text/markdown. Care guides include th
 - [OCD and anxiety articles.](https://unravelcounselling.com/blog/)
 - [Book a free 20-minute consultation.](https://unravelcounselling.com/contact/)
 - [Your privacy matters.](https://unravelcounselling.com/privacy/)
+
+## Articles
+
 - [Mental Compulsions in OCD: The Rituals You Cannot See](https://unravelcounselling.com/blog/mental-compulsions-ocd/)
 - [Rumination and OCD: When Thinking Becomes a Ritual](https://unravelcounselling.com/blog/rumination-ocd/)
 - [OCD vs Anxiety: Why the Pattern Matters](https://unravelcounselling.com/blog/ocd-vs-anxiety/)
 - [Reassurance Seeking in OCD: Why the Same Question Keeps Coming Back](https://unravelcounselling.com/blog/reassurance-seeking-ocd/)
-- [Care guides and page summaries](https://unravelcounselling.com/llms-full.txt)
+
+## Optional
+
+- [Care guides and page summaries](https://unravelcounselling.com/llms-full.txt): Read the combined Markdown guide in one request.

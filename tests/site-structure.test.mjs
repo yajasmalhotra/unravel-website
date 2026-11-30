@@ -83,3 +83,21 @@ test('article publishing requires reviewed content, honest dates and working rel
   assert.ok(html.includes('"@type":"BlogPosting"'));
   assert.ok(html.includes('href="/erp-therapy-bc/"'));
 });
+
+test('raw HTML leads with the main H1, has a sequential outline and keeps the menu named', () => {
+  for (const route of [...PAGE_PATHS, '/art-sources.html', '/404.html']) {
+    const html = route.endsWith('.html') ? readFileSync(root + 'public' + route, 'utf8') : read(route);
+    const headings = [...html.matchAll(/<h([1-6])\b[^>]*>/gi)].map(match => Number(match[1]));
+    assert.equal(headings[0], 1, route);
+    assert.equal(headings.filter(level => level === 1).length, 1, route);
+    headings.slice(1).forEach((level, i) => assert.ok(level <= headings[i] + 1, route));
+    assert.match(html, /<dialog\b[^>]*aria-label="Explore Unravel Counselling"/);
+    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
+    assert.match(main, /<h1\b/);
+    if (PAGE_PATHS.includes(route)) {
+      const copy = [...main.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
+        .map(match => decode(match[1].replace(/<[^>]+>/g, ' '))).join(' ').replace(/\s+/g, ' ').trim();
+      assert.ok(copy.length >= 500, route + ': readable paragraph text in the server response');
+    }
+  }
+});
