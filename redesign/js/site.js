@@ -8,22 +8,13 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
   /* ---------- Header: transparent over the painting, solid after it,
-     tucked away while reading downward and back as soon as you scroll up ---------- */
+     and always in view while scrolling ---------- */
   const header = $('[data-header]');
   const hero = $('.hero');
-  let lastY = scrollY;
   const updateHeader = () => {
     if (!header) return;
-    const y = scrollY;
-    const pastHero = y > (hero ? hero.offsetHeight - 90 : 40);
+    const pastHero = scrollY > (hero ? hero.offsetHeight - 90 : 40);
     header.classList.toggle('is-solid', pastHero);
-    const menuOpen = document.body.dataset.menu === 'open';
-    const dropdownOpen = $$('.dropdown[open]').length > 0;
-    if (!menuOpen && !dropdownOpen && Math.abs(y - lastY) > 6) {
-      header.classList.toggle('is-hidden', y > lastY && y > innerHeight * 1.2);
-    }
-    if (y < innerHeight * 0.5) header.classList.remove('is-hidden');
-    lastY = y;
   };
 
   /* ---------- Desktop dropdowns ---------- */
