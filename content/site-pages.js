@@ -2,9 +2,9 @@
 export const PAGES = [
   {
     "path": "/",
-    "title": "Online OCD & Anxiety Counselling in BC | Unravel",
-    "description": "Online OCD and anxiety counselling for adults in Vancouver and across BC. See what a first paid session involves or book a free 20-minute consultation.",
-    "h1": "Online counselling for OCD and anxiety",
+    "title": "Online OCD & Anxiety Counselling in BC | Unravel Counselling",
+    "description": "Online OCD and anxiety counselling for adults across BC. ERP, ACT and EMDR by secure video, from CAD $145. Book a free 20-minute consultation.",
+    "h1": "Online OCD and Anxiety Counselling for Adults Across BC",
     "summary": "Online OCD and anxiety counselling with Theekshitha Vadladi for adults in Vancouver and across BC.",
     "detail": "Acceptance and Commitment Therapy (ACT) is the main therapeutic framework. Exposure and Response Prevention (ERP) is used for OCD. EMDR is a secondary approach for anxiety and trauma where appropriate. Theekshitha Vadladi is a pre-licensed mental health counsellor with completed training in ACT, ERP for OCD and EMDR basic training with required consultation. Clients must be aged 18+ and physically in BC during sessions. Individual sessions are CAD $145 for 50 minutes or CAD $190 for 90 minutes. Limited reduced-fee places depend on availability. A free 20-minute consultation is available by phone or video.",
     "links": [
@@ -29,13 +29,13 @@ export const PAGES = [
         "https://unravelcounselling.janeapp.com/#staff_member/1"
       ]
     ],
-    "lastModified": "2026-11-28"
+    "lastModified": "2026-12-11"
   },
   {
     "path": "/ocd-therapy-vancouver/",
-    "title": "Online OCD Therapy in Vancouver | Unravel Counselling",
-    "description": "Online OCD counselling for adults in Vancouver and across BC. See how ERP addresses reassurance seeking and how to reach out without a diagnosis.",
-    "h1": "Online OCD therapy in Vancouver",
+    "title": "OCD Therapy in Vancouver & Online Across BC | Unravel Counselling",
+    "description": "Specialized online OCD therapy for adults in Vancouver and across BC. ERP and ACT for intrusive thoughts, checking and reassurance loops. Free 20-min consult.",
+    "h1": "OCD Therapy in Vancouver and Online Across BC",
     "summary": "Individual online OCD counselling with Theekshitha Vadladi for adults across BC, with ERP for mental checking, reassurance seeking and other compulsions.",
     "detail": "Unravel offers online individual OCD counselling for clients aged 18 and over who are physically in British Columbia. Exposure and response prevention (ERP) addresses visible and mental compulsions. Acceptance and commitment therapy (ACT) supports the work. The free 20-minute phone or video consultation covers counselling fit and practical questions. The page explains early sessions, questions to ask a provider, and options for people seeking formal assessment or other support.",
     "links": [
@@ -65,13 +65,13 @@ export const PAGES = [
       ]
     ],
     "serviceType": "OCD counselling with Exposure and Response Prevention",
-    "lastModified": "2026-11-28"
+    "lastModified": "2026-12-11"
   },
   {
     "path": "/erp-therapy-bc/",
-    "title": "ERP Therapy for OCD in Vancouver & BC | Unravel",
-    "description": "Online ERP therapy for OCD in Vancouver and across BC. Follow a two-appointment example of mental checking and see how an ERP plan can change.",
-    "h1": "ERP therapy for OCD in Vancouver and BC",
+    "title": "ERP Therapy for OCD in Vancouver & Online in BC | Unravel",
+    "description": "Online ERP therapy for OCD across BC. See what exposures really look like, how the first month works, and how we pace it together. Free 20-min consult.",
+    "h1": "ERP Therapy for OCD in Vancouver and Online Across BC",
     "summary": "Theekshitha Vadladi offers online exposure and response prevention (ERP) for adults with OCD across BC. See how a plan could change when checking moves into mental reviewing.",
     "detail": "Unravel offers individual online ERP within counselling for adults aged 18 and over who are physically in British Columbia. The page explains exposure and response prevention, how a first appointment may begin, and what can be reviewed after trying a step. The free 20-minute consultation covers fit and practical questions.",
     "links": [
@@ -101,13 +101,13 @@ export const PAGES = [
       ]
     ],
     "serviceType": "Exposure and Response Prevention (ERP) for OCD",
-    "lastModified": "2026-11-28"
+    "lastModified": "2026-12-11"
   },
   {
     "path": "/anxiety-counselling-bc/",
-    "title": "Anxiety Counselling Vancouver & BC | Unravel Counselling",
-    "description": "Online anxiety counselling for adults in Vancouver and BC. ACT-based therapy for worry and avoidance, shaped around your life. Free 20-minute consultation.",
-    "h1": "Anxiety counselling for Vancouver and BC.",
+    "title": "Anxiety Counselling in Vancouver & Online Across BC | Unravel Counselling",
+    "description": "Online anxiety counselling for adults across BC. ACT and exposure-based help for overthinking, panic, social and health anxiety. Free 20-minute consult. From $145.",
+    "h1": "Anxiety Counselling in Vancouver and Online Across BC",
     "summary": "When worry follows you through work, decisions and time with other people, counselling can help you understand what is happening and practise a different response. I work online with adults across BC, using ACT.",
     "detail": "You might spend the evening preparing for problems that have not happened, put off a decision until you feel more certain, or leave a conversation wondering how you came across. Even rest can turn into another thing to get right. In anxiety counselling, we look at the worry, tension and avoidance affecting you, as well as the pressures you are actually living with. Your goals help us decide which part of that picture to work on first. Sessions are online for adults aged 18+ physically located in British Columbia. CAD $145 for 50 minutes or CAD $190 for 90 minutes. Free 20-minute phone or video consultation.",
     "links": [
@@ -133,13 +133,13 @@ export const PAGES = [
       ]
     ],
     "serviceType": "Anxiety counselling with Acceptance and Commitment Therapy",
-    "lastModified": "2026-11-20"
+    "lastModified": "2026-12-11"
   },
   {
     "path": "/act-therapy-bc/",
-    "title": "ACT Therapy in Vancouver & BC | Unravel Counselling",
-    "description": "Online Acceptance and Commitment Therapy (ACT) for adults in Vancouver and across BC. See how sessions work and how ACT can help with anxiety.",
-    "h1": "Online ACT therapy in Vancouver",
+    "title": "Acceptance & Commitment Therapy (ACT) Online in BC | Unravel",
+    "description": "Online ACT therapy for OCD and anxiety across BC. Stop arguing with your thoughts and get back to what matters. From CAD $145. Free 20-min consult.",
+    "h1": "Acceptance and Commitment Therapy (ACT) in Vancouver and Online Across BC",
     "summary": "Acceptance and Commitment Therapy (ACT) through individual online counselling for adults across BC, with an example of how ACT can help when worry or guilt makes a decision harder.",
     "detail": "Unravel offers online individual ACT counselling for adults aged 18 and over who are physically in British Columbia. ACT is the practice’s main approach and is used alongside ERP for OCD. The page explains psychological flexibility, the six ACT processes, what a first session can involve, and how to raise concerns about an exercise. A free 20-minute phone or video consultation covers fit and practical questions.",
     "links": [
@@ -161,7 +161,7 @@ export const PAGES = [
       ]
     ],
     "serviceType": "Acceptance and Commitment Therapy (ACT)",
-    "lastModified": "2026-11-28"
+    "lastModified": "2026-12-11"
   },
   {
     "path": "/emdr-therapy-bc/",
@@ -220,9 +220,9 @@ export const PAGES = [
   },
   {
     "path": "/counsellor/",
-    "title": "Theekshitha Vadladi | OCD & Anxiety Counsellor in BC",
-    "description": "Meet Theekshitha Vadladi, a mental health counsellor offering online OCD and anxiety care in BC. Read about her approach, education and completed training.",
-    "h1": "Meet Theekshitha Vadladi.",
+    "title": "Meet Theekshitha Vadladi | OCD & Anxiety Counsellor, BC",
+    "description": "Online OCD and anxiety counselling across BC with Theekshitha Vadladi. Sessions in English, Telugu, Tamil and Hindi. Free 20-minute consultation.",
+    "h1": "Hi, I’m Theekshitha",
     "summary": "Theekshitha Vadladi is a pre-licensed mental health counsellor offering individual online OCD and anxiety counselling to adults in British Columbia.",
     "detail": "Theekshitha has completed all requirements for the Master of Arts (MA) in Counselling Psychology at Adler University; degree conferral is pending. Theekshitha holds a BA in Psychology from the University of British Columbia and practises as a pre-licensed mental health counsellor. Her approach uses ACT, with ERP for OCD and EMDR for anxiety and trauma where appropriate, with attention to culture and the person’s circumstances. Her completed courses and professional association memberships are listed on the profile. Clients are adults aged 18+ physically in BC. A free 20-minute consultation is available.",
     "links": [
@@ -247,7 +247,7 @@ export const PAGES = [
         "https://unravelcounselling.janeapp.com/#staff_member/1"
       ]
     ],
-    "lastModified": "2026-11-20"
+    "lastModified": "2026-12-11"
   },
   {
     "path": "/about/",
@@ -278,9 +278,9 @@ export const PAGES = [
   },
   {
     "path": "/ocd-types/",
-    "title": "Types of OCD: Common Themes & Examples | Unravel",
-    "description": "Understand common OCD themes, including contamination, harm, relationships and scrupulosity. Learn about intrusive thoughts, mental rituals and ERP.",
-    "h1": "OCD types, themes and intrusive thoughts.",
+    "title": "Types of OCD: Harm, Relationship, Sexual & More | Unravel Counselling",
+    "description": "A guide to common OCD types, from harm OCD and ROCD to scrupulosity and real-event OCD: how each shows up, hidden compulsions, and how therapy helps.",
+    "h1": "Types of OCD: Common Themes and How They Show Up",
     "summary": "A guide to common OCD themes and the visible and mental compulsions that may accompany them.",
     "detail": "Themes describe the subject of an OCD concern, rather than a separate diagnosis for every topic. Themes can overlap or change. This guide covers contamination, just-right feelings, checking and responsibility, harm-related thoughts, relationship-focused doubt, scrupulosity, and memory-related doubt. It explains mental reviewing and the phrase pure O. A single unwanted thought or matching description does not establish OCD. ERP addresses compulsive responses; ACT supports values and psychological flexibility. Individual virtual counselling is available to adults aged 18+ physically in BC, including Vancouver.",
     "links": [
@@ -301,7 +301,7 @@ export const PAGES = [
         "/blog/"
       ]
     ],
-    "lastModified": "2026-11-20"
+    "lastModified": "2026-12-11"
   },
   {
     "path": "/blog/",

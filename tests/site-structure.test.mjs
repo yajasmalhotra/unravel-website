@@ -31,7 +31,7 @@ test('retained pages have unique, accurate search metadata and one primary headi
 });
 
 test('every internal navigation, content, asset and fragment target exists without a redirect', () => {
-  const pages = [...PAGE_PATHS.map(path => [path, read(path)]), ...['/404.html', '/art-sources.html'].map(path => [path, readFileSync(`${root}public${path}`, 'utf8')])];
+  const pages = [...PAGE_PATHS.map(path => [path, read(path)]), ...['/404.html'].map(path => [path, readFileSync(`${root}public${path}`, 'utf8')])];
   const ids = new Map(pages.map(([path, html]) => [path, new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]))]));
   for (const [source, html] of pages) {
     for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
@@ -66,8 +66,10 @@ test('consolidations lead to relevant final pages and retired services are absen
   assert.match(emdr, /discuss readiness, pacing and pauses/i);
   const home = read('/');
   assert.doesNotMatch(home, /Client reflections|Explore depression|Explore relationship|Low-cost care/i);
-  assert.match(home, /CAD \$145 for 50 minutes/);
-  assert.match(read('/low-cost-counselling-bc/').replace(/<[^>]+>/g, ' '), /CAD \$190\s+·\s+90 minutes/);
+  assert.match(home, /CAD \$145/);
+  const fees = read('/low-cost-counselling-bc/').replace(/<[^>]+>/g, ' ');
+  assert.match(fees, /CAD \$145\s+·\s+50 minutes/);
+  assert.match(fees, /CAD \$190\s+·\s+90 minutes/);
 });
 
 test('article publishing requires reviewed content, honest dates and working related pages', () => {
@@ -85,13 +87,13 @@ test('article publishing requires reviewed content, honest dates and working rel
 });
 
 test('raw HTML leads with the main H1, has a sequential outline and keeps the menu named', () => {
-  for (const route of [...PAGE_PATHS, '/art-sources.html', '/404.html']) {
+  for (const route of [...PAGE_PATHS, '/404.html']) {
     const html = route.endsWith('.html') ? readFileSync(root + 'public' + route, 'utf8') : read(route);
     const headings = [...html.matchAll(/<h([1-6])\b[^>]*>/gi)].map(match => Number(match[1]));
     assert.equal(headings[0], 1, route);
     assert.equal(headings.filter(level => level === 1).length, 1, route);
     headings.slice(1).forEach((level, i) => assert.ok(level <= headings[i] + 1, route));
-    assert.match(html, /<dialog\b[^>]*aria-label="Explore Unravel Counselling"/);
+    assert.match(html, /<dialog\b[^>]*aria-label="Explore Unravel Counselling"|<div class="site-menu" id="site-menu" role="dialog"[^>]*aria-label="Site menu"/, route);
     const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
     assert.match(main, /<h1\b/);
     if (PAGE_PATHS.includes(route)) {

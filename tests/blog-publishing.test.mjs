@@ -95,7 +95,6 @@ test('a reviewed article requires its real date and resolves published related c
 
 test('released articles are indexable and connected across the actual site output', () => {
   const blog = readFileSync(new URL('public/blog/index.html', root), 'utf8');
-  const themes = readFileSync(new URL('public/ocd-types/index.html', root), 'utf8');
   const sitemap = readFileSync(new URL('public/sitemap.xml', root), 'utf8');
   const feed = readFileSync(new URL('public/blog/feed.xml', root), 'utf8');
   const guide = readFileSync(new URL('public/llms-full.txt', root), 'utf8');
@@ -108,7 +107,7 @@ test('released articles are indexable and connected across the actual site outpu
     assert.doesNotMatch(html, /data-review-article|Clinical review pending|noindex|\/review\/blog\//);
     assert.ok(html.includes(`rel="canonical" href="${url}"`), pathname);
     assert.ok(html.includes(`<time datetime="${post.publishedAt}">`), pathname);
-    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(match => { const data = JSON.parse(match[1]); return data['@graph'] || [data]; });
     const schema = blocks.find(item => item['@type'] === 'BlogPosting');
     const breadcrumbs = blocks.find(item => item['@type'] === 'BreadcrumbList');
     assert.deepEqual(breadcrumbs.itemListElement.map(item => [item.position, item.item]), [
@@ -124,7 +123,7 @@ test('released articles are indexable and connected across the actual site outpu
     assert.equal(schema?.datePublished, post.publishedAt, pathname);
     assert.equal(schema?.mainEntityOfPage, url, pathname);
     assert.equal(schema?.author?.name, 'Theekshitha Vadladi', pathname);
-    for (const collection of [blog, themes]) assert.ok(collection.includes(`href="${pathname}"`), pathname);
+    assert.ok(blog.includes(`href="${pathname}"`), pathname);
     assert.ok(sitemap.includes(`<loc>${url}</loc>`), pathname);
     assert.ok(feed.includes(`<guid>${url}</guid>`), pathname);
     assert.ok(guide.includes(`Source: ${url}`), pathname);

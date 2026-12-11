@@ -1,6 +1,6 @@
 # Unravel Counselling
 
-> Unravel Counselling offers online OCD and anxiety counselling for adults aged 18 and over who are physically in British Columbia at the time of their session.
+> Unravel Counselling offers online OCD and anxiety counselling for adults aged 18 and over who live in British Columbia.
 
 ACT is the main therapeutic framework. The practice uses ERP for OCD and offers EMDR for anxiety and trauma where appropriate.
 
@@ -15,16 +15,16 @@ Request a linked page with HTTP GET and the header `Accept: text/markdown` for i
 
 ## Practice and care guides
 
-- [Online counselling for OCD and anxiety](https://unravelcounselling.com/)
-- [Online OCD therapy in Vancouver](https://unravelcounselling.com/ocd-therapy-vancouver/)
-- [ERP therapy for OCD in Vancouver and BC](https://unravelcounselling.com/erp-therapy-bc/)
-- [Anxiety counselling for Vancouver and BC.](https://unravelcounselling.com/anxiety-counselling-bc/)
-- [Online ACT therapy in Vancouver](https://unravelcounselling.com/act-therapy-bc/)
+- [Online OCD and Anxiety Counselling for Adults Across BC](https://unravelcounselling.com/)
+- [OCD Therapy in Vancouver and Online Across BC](https://unravelcounselling.com/ocd-therapy-vancouver/)
+- [ERP Therapy for OCD in Vancouver and Online Across BC](https://unravelcounselling.com/erp-therapy-bc/)
+- [Anxiety Counselling in Vancouver and Online Across BC](https://unravelcounselling.com/anxiety-counselling-bc/)
+- [Acceptance and Commitment Therapy (ACT) in Vancouver and Online Across BC](https://unravelcounselling.com/act-therapy-bc/)
 - [EMDR therapy for Vancouver and BC.](https://unravelcounselling.com/emdr-therapy-bc/)
 - [Counselling fees and sliding-scale options.](https://unravelcounselling.com/low-cost-counselling-bc/)
-- [Meet Theekshitha Vadladi.](https://unravelcounselling.com/counsellor/)
+- [Hi, I’m Theekshitha](https://unravelcounselling.com/counsellor/)
 - [What to expect from counselling at Unravel.](https://unravelcounselling.com/about/)
-- [OCD types, themes and intrusive thoughts.](https://unravelcounselling.com/ocd-types/)
+- [Types of OCD: Common Themes and How They Show Up](https://unravelcounselling.com/ocd-types/)
 - [OCD and anxiety articles.](https://unravelcounselling.com/blog/)
 - [Book a free 20-minute consultation.](https://unravelcounselling.com/contact/)
 - [Your privacy matters.](https://unravelcounselling.com/privacy/)
