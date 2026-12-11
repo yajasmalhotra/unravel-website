@@ -5,10 +5,15 @@
   let preference;
   try { preference = localStorage.getItem(key); } catch { /* Storage can be disabled. */ }
   let started = false;
-  const settings = document.createElement('button');
-  settings.type = 'button';
-  settings.textContent = 'Analytics preferences';
-  (document.querySelector('.uc-footer-bottom') || document.body).append(settings);
+  // Pages with a footer button for this (hidden until analytics is on) reuse it.
+  let settings = document.querySelector('[data-analytics-settings]');
+  if (settings) settings.hidden = false;
+  else {
+    settings = document.createElement('button');
+    settings.type = 'button';
+    settings.textContent = 'Analytics preferences';
+    (document.querySelector('.uc-footer-bottom') || document.body).append(settings);
+  }
 
   const panel = document.createElement('section');
   panel.setAttribute('aria-label', 'Analytics preferences');

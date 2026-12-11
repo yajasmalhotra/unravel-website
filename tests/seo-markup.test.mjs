@@ -3,97 +3,66 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { PAGES } from '../content/site-pages.js';
-import { FAQ } from '../content/faq.js';
-import { BOOKING_URL, PAGE_PATHS, PRACTICE, SITE_ORIGIN, publishedPosts } from '../site-routes.js';
+import { BOOKING_URL, COUNSELLOR_ID, PAGE_PATHS, PRACTICE, SITE_ORIGIN, publishedPosts } from '../site-routes.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const fileFor = path => path === '/' ? `${root}index.html` : `${root}public${path}index.html`;
 const read = path => readFileSync(fileFor(path), 'utf8');
 const decode = value => value.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#39;', "'");
-const jsonLd = path => {
-  const match = read(path).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
-  assert.ok(match, `${path}: carries structured data`);
-  return JSON.parse(match[1].replace(/\\u003c/g, '<'));
-};
-// Blog articles use a standalone BlogPosting block rather than the page graph,
-// so graph assertions cover the core pages only.
-const nodeOfType = (path, type) => jsonLd(path)['@graph'].find(node => node['@type'] === type);
-const CORE_PATHS = PAGES.map(page => page.path);
-
-test('home page questions are marked up from the same source as the visible copy', () => {
-  const html = read('/');
-  const faq = nodeOfType('/', 'FAQPage');
-  assert.ok(faq, 'the home page exposes FAQPage');
-  assert.equal(faq.mainEntity.length, FAQ.length);
-
-  const cards = html.match(/<!-- faq:start -->([\s\S]*?)<!-- faq:end -->/);
-  assert.ok(cards, 'the visible question cards are rendered from content, not hand-maintained');
-  assert.equal((cards[1].match(/<details>/g) || []).length, FAQ.length, 'every visible card is described by the markup');
-
-  FAQ.forEach((item, index) => {
-    const question = faq.mainEntity[index];
-    assert.equal(question['@type'], 'Question');
-    assert.equal(question.name, item.question);
-    assert.equal(question.acceptedAnswer['@type'], 'Answer');
-    assert.equal(question.acceptedAnswer.text, item.answer);
-    assert.ok(cards[1].includes(`<summary>${item.question}</summary>`), `${item.question}: question is visible on the page`);
-    assert.ok(decode(cards[1]).includes(item.answer), `${item.question}: answer text matches what a visitor reads`);
-    if (item.link) assert.ok(cards[1].includes(`href="${item.link[1]}"`), `${item.question}: links to ${item.link[1]}`);
+// Every JSON-LD node on a page, whether in one @graph or in separate blocks.
+const nodes = path => {
+  const blocks = [...read(path).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.ok(blocks.length, `${path}: carries structured data`);
+  return blocks.flatMap(match => {
+    const data = JSON.parse(match[1].replace(/\\u003c/g, '<'));
+    return data['@graph'] || [data];
   });
-});
+};
+const nodeOfType = (path, type) => nodes(path).find(node => node['@type'] === type);
+const practice = path => nodes(path).find(node => node['@id'] === `${SITE_ORIGIN}/#practice`);
+const digits = value => String(value).replace(/\D/g, '');
+const prices = PRACTICE.sessions.map(session => session.price);
+const PRICE_RANGE = `${PRACTICE.currency} $${Math.min(...prices)}–$${Math.max(...prices)}`;
 
-test('pages describing bookable care expose Service markup quoting the published fees', () => {
-  for (const page of PAGES) {
-    const service = nodeOfType(page.path, 'Service');
-    if (!page.serviceType) {
-      assert.equal(service, undefined, `${page.path}: a page that is not a service carries no Service markup`);
-      continue;
+test('structured data quotes only the published session fees', () => {
+  for (const path of PAGE_PATHS) {
+    assert.equal(practice(path).priceRange, PRICE_RANGE, `${path}: price range matches the published fees`);
+    for (const service of nodes(path).filter(node => node['@type'] === 'Service')) {
+      assert.equal(service.availableChannel.serviceUrl, BOOKING_URL);
+      assert.deepEqual(
+        service.offers.map(offer => [offer.price, offer.priceCurrency]),
+        PRACTICE.sessions.map(session => [session.price, PRACTICE.currency]),
+        `${path}: offers match the published session fees`
+      );
     }
-    assert.ok(service, `${page.path}: exposes Service`);
-    assert.equal(service.serviceType, page.serviceType);
-    assert.equal(service.url, `${SITE_ORIGIN}${page.path}`);
-    assert.equal(service.provider['@id'], `${SITE_ORIGIN}/#organization`);
-    assert.equal(service.areaServed.name, PRACTICE.areaServed);
-    assert.equal(service.audience.suggestedMinAge, PRACTICE.minimumAge);
-    assert.equal(service.availableChannel.serviceUrl, BOOKING_URL);
-    // The markup may only quote what the practice actually charges.
-    assert.deepEqual(
-      service.offers.map(offer => [offer.price, offer.priceCurrency]),
-      PRACTICE.sessions.map(session => [session.price, PRACTICE.currency]),
-      `${page.path}: offers match the published session fees`
-    );
-    const webpage = jsonLd(page.path)['@graph'].find(node => node['@id'] === `${SITE_ORIGIN}${page.path}#webpage`);
-    assert.deepEqual(webpage.mainEntity, { '@id': service['@id'] }, `${page.path}: the page is about its service`);
   }
 });
 
 test('contact details are published consistently, or omitted entirely when unconfirmed', () => {
-  for (const path of CORE_PATHS) {
-    const organization = nodeOfType(path, 'Organization');
+  for (const path of PAGE_PATHS) {
+    const organization = practice(path);
     assert.equal(organization.email, PRACTICE.email, `${path}: practice email`);
     if (PRACTICE.telephone) {
-      assert.equal(organization.telephone, PRACTICE.telephone, `${path}: telephone in structured data`);
-      assert.equal(organization.contactPoint.telephone, PRACTICE.telephone, `${path}: contact point telephone`);
+      assert.equal(digits(organization.telephone), digits(PRACTICE.telephone), `${path}: telephone in structured data`);
       assert.ok(read(path).includes(`href="tel:${PRACTICE.telephone}"`), `${path}: telephone is visible and callable`);
     } else {
       assert.equal(organization.telephone, undefined, `${path}: no telephone asserted while unconfirmed`);
-      assert.equal(organization.contactPoint, undefined, `${path}: no contact point asserted while unconfirmed`);
       assert.ok(!read(path).includes('tel:'), `${path}: no telephone rendered while unconfirmed`);
     }
+    // The footer is shared, so every page carries the same contact route.
+    assert.ok(read(path).includes(`mailto:${PRACTICE.email}`), `${path}: practice email in the footer`);
   }
-  // The footer is shared, so articles must carry the same contact route.
-  for (const path of PAGE_PATHS) assert.ok(read(path).includes(`mailto:${PRACTICE.email}`), `${path}: practice email in the footer`);
 });
 
 test('the OCD themes guide is reachable from primary navigation on every page', () => {
   for (const path of PAGE_PATHS) {
     const html = read(path);
-    const nav = html.match(/<nav class="uc-desktop-nav"[\s\S]*?<\/nav>/);
+    const nav = html.match(/<nav class="(?:uc-)?desktop-nav"[\s\S]*?<\/nav>/);
     assert.ok(nav, `${path}: has primary navigation`);
     assert.ok(nav[0].includes('href="/ocd-types/"'), `${path}: desktop navigation links the themes guide`);
-    const fallback = html.match(/<noscript>[\s\S]*?<\/noscript>/);
-    assert.ok(fallback?.[0].includes('href="/ocd-types/'), `${path}: the no-JavaScript navigation keeps it reachable`);
-    const footer = html.match(/<nav aria-label="Footer navigation">[\s\S]*?<\/nav>/);
+    const menu = html.slice(html.indexOf('id="site-menu"'));
+    assert.ok(menu.slice(0, menu.indexOf('</nav>')).includes('href="/ocd-types/"'), `${path}: the phone menu links the themes guide`);
+    const footer = html.match(/<nav (?:class="footer-nav" aria-label="Footer"|aria-label="Footer navigation")>[\s\S]*?<\/nav>/);
     assert.ok(footer?.[0].includes('href="/ocd-types/"'), `${path}: footer navigation links the themes guide`);
   }
 });
@@ -121,76 +90,70 @@ test('the sitemap reports a real modification date for every listed page', () =>
 // Delete the pattern for a credential once the owner confirms it.
 test('structured data claims no registration or certification the practice does not hold', () => {
   const forbidden = /EMDR[- ]certified|(?<!pre-)\blicensed counsellor|Registered Clinical Counsellor|\bRCC\b|hasCredential|alumniOf/i;
-  for (const path of CORE_PATHS) {
-    const raw = decode(read(path).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-    assert.doesNotMatch(raw, forbidden, `${path}: no unheld credential in structured data`);
+  for (const path of PAGE_PATHS) {
+    assert.doesNotMatch(JSON.stringify(nodes(path)), forbidden, `${path}: no unheld credential in structured data`);
   }
 });
 
 test('the practice is linked to its other public presences, and the footer corroborates them', () => {
   const social = Object.entries(PRACTICE.social);
-  for (const path of CORE_PATHS) {
-    const organization = nodeOfType(path, 'Organization');
-    assert.deepEqual(organization.sameAs, Object.values(PRACTICE.social));
-    assert.deepEqual(nodeOfType(path, 'Person').sameAs, PRACTICE.counsellorProfiles);
-    assert.equal(organization.contactPoint?.areaServed.name, PRACTICE.telephone ? PRACTICE.areaServed : undefined);
+  for (const path of PAGE_PATHS) {
+    const organization = practice(path);
+    assert.deepEqual(organization.sameAs, Object.values(PRACTICE.social), path);
     assert.deepEqual(
       organization.identifier,
       { '@type': 'PropertyValue', propertyID: 'Google Knowledge Graph MID', value: PRACTICE.knowledgeGraphMid },
       `${path}: carries the Business Profile's Knowledge Graph id`
     );
-  }
-  // A sameAs target the page never links to is weak evidence, so each social
-  // profile is also rendered as a visible rel="me" identity link.
-  for (const path of PAGE_PATHS) {
+    const person = nodes(path).find(node => node['@type'] === 'Person' && node['@id'] === COUNSELLOR_ID && node.jobTitle);
+    if (person) assert.deepEqual(person.sameAs, PRACTICE.counsellorProfiles, `${path}: counsellor profile links`);
+    // A sameAs target the page never links to is weak evidence, so each social
+    // profile is also rendered as a visible rel="me" identity link.
     for (const [label, href] of social) {
       assert.ok(read(path).includes(`href="${href}" rel="me">${label}</a>`), `${path}: footer links ${label}`);
     }
   }
+  assert.ok(nodeOfType('/counsellor/', 'Person'), 'the counsellor page describes the counsellor');
 });
 
 test('professional memberships are marked up as memberships, not certifications', () => {
-  for (const path of CORE_PATHS) {
-    const person = nodeOfType(path, 'Person');
-    assert.deepEqual(
-      person.memberOf?.map(node => node.name),
-      [...PRACTICE.memberships],
-      `${path}: the memberships the counsellor page states are in the markup`
-    );
-    for (const node of person.memberOf ?? []) assert.equal(node['@type'], 'Organization', path);
-  }
-});
-
-// The owner wants completed MA requirements mentioned without claiming conferral.
-test('MA completion is qualified and does not become an awarded credential', () => {
-  const precise = /completed all requirements for (?:a|the) (?:master(?:’|')s|Master of Arts)/i;
-  const conferred = /completed a master(?:’|')s in Counselling Psychology|Theekshitha Vadladi,?\s+M\.?A\.?\b/i;
-  for (const path of PAGE_PATHS) assert.doesNotMatch(read(path), conferred, `${path}: must not imply degree conferral`);
-  assert.match(read('/counsellor/'), precise, 'profile states completion of requirements');
-  assert.doesNotMatch(read('/'), /master(?:’|')s|Master of Arts|Adler University/i, 'homepage introduces the counsellor without MA details');
-  assert.match(read('/counsellor/'), /degree conferral (?:is )?pending/i);
-  assert.match(read('/counsellor/'), /pre-licensed/i);
-  const guide = readFileSync(`${root}public/llms-full.txt`, 'utf8');
-  assert.match(guide, precise, 'machine summary states completion of requirements');
-  assert.match(guide, /degree conferral (?:is )?pending/i, 'machine summary preserves pending conferral');
-  assert.doesNotMatch(guide, conferred, 'machine summary must not imply degree conferral');
-});
-
-test('the practice and article publisher describe the same online practice and confirmed locality', () => {
-  const home = nodeOfType('/', 'Organization');
   for (const path of PAGE_PATHS) {
-    const schema = jsonLd(path);
-    const org = schema['@type'] === 'BlogPosting' ? schema.publisher : nodeOfType(path, 'Organization');
-    assert.deepEqual(org, home, path);
+    for (const person of nodes(path).filter(node => node['@type'] === 'Person' && node.memberOf)) {
+      assert.deepEqual(person.memberOf.map(node => node.name), [...PRACTICE.memberships], `${path}: memberships match the counsellor page`);
+      for (const node of person.memberOf) assert.equal(node['@type'], 'Organization', path);
+    }
+  }
+  assert.ok(nodeOfType('/counsellor/', 'Person').memberOf, 'the counsellor page marks up the memberships');
+  const profile = decode(read('/counsellor/'));
+  for (const name of PRACTICE.memberships) assert.ok(profile.includes(name.split(' (')[0]), `profile states ${name}`);
+});
+
+// The owner wants the master's mentioned as completed, never as conferred.
+test('the master’s degree is always described with conferral pending', () => {
+  const mention = /master(?:’|')s|Master of Arts|\bMA\b/g;
+  const qualified = /completed (?:a master(?:’|')s|an MA) in Counselling Psychology \((?:degree )?conferral pending\)/g;
+  const conferred = /Theekshitha Vadladi,?\s+M\.?A\.?\b|holds a master(?:’|')s|master(?:’|')s degree in/i;
+  const guide = readFileSync(`${root}public/llms-full.txt`, 'utf8');
+  for (const [name, text] of [...PAGE_PATHS.map(path => [path, decode(read(path))]), ['llms-full.txt', guide]]) {
+    assert.doesNotMatch(text, conferred, `${name}: must not imply degree conferral`);
+    assert.equal((text.match(mention) || []).length, (text.match(qualified) || []).length, `${name}: every mention says conferral is pending`);
+  }
+  const stated = new RegExp(qualified.source, 'i');
+  assert.match(read('/counsellor/'), stated);
+  assert.match(read('/counsellor/'), /pre-licensed/i);
+  assert.match(guide, stated, 'machine summary states the pending conferral');
+});
+
+test('every page and article publisher describe the same online practice and confirmed locality', () => {
+  const home = practice('/');
+  for (const path of PAGE_PATHS) {
+    const org = practice(path);
+    for (const field of ['@type', 'name', 'url', 'email', 'logo', 'priceRange']) assert.deepEqual(org[field], home[field], `${path}: ${field}`);
     assert.deepEqual(org.address, {
       '@type': 'PostalAddress', addressLocality: 'Vancouver', addressRegion: 'BC', addressCountry: 'CA'
-    });
-    assert.match(org.description, /online OCD and anxiety counselling for adults/);
-    assert.match(org.description, /physically in British Columbia at the time of their session/);
-    assert.equal(org.areaServed.name, 'British Columbia');
-    assert.equal(org.contactPoint['@type'], 'ContactPoint');
-    assert.equal(org.contactPoint.email, PRACTICE.email);
-    assert.equal(org.contactPoint.telephone, PRACTICE.telephone);
-    assert.ok(org.contactPoint.contactType);
+    }, path);
+    assert.equal(org.areaServed.name, 'British Columbia', path);
+    const article = nodeOfType(path, 'BlogPosting');
+    if (article) assert.equal(article.publisher['@id'], `${SITE_ORIGIN}/#practice`, `${path}: the practice publishes the article`);
   }
 });

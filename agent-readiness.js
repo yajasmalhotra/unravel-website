@@ -4,6 +4,7 @@ import { TRAINING } from './content/training.js';
 import { SITE_ORIGIN, publishedPosts, pagePath } from './site-routes.js';
 import { carePageMain } from './scripts/care-page-layout.mjs';
 import { homePageMain, practicePageMain } from './scripts/rewrite-layout.mjs';
+import { PAGE_MARKDOWN } from './content/page-markdown.js';
 
 export const VARY_HEADER = 'Accept, Accept-Encoding';
 const PAGE_CONTENT = Object.fromEntries([
@@ -117,6 +118,8 @@ export function getMarkdownPage(pathname) {
   const path = normalizePagePath(pathname);
   const page = PAGE_CONTENT[path];
   if (!page) return null;
+  // Hand-built pages carry their own text version, generated from the page itself.
+  if (PAGE_MARKDOWN[path]) return PAGE_MARKDOWN[path];
   if (editorialPages[path]) return editorialMarkdown(editorialPages[path](path), path);
 
   const links = page.links.map(([label, path]) => `- [${label}](${new URL(path, 'https://unravelcounselling.com').href})`).join('\n');

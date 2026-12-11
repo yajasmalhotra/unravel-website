@@ -66,8 +66,10 @@ test('consolidations lead to relevant final pages and retired services are absen
   assert.match(emdr, /discuss readiness, pacing and pauses/i);
   const home = read('/');
   assert.doesNotMatch(home, /Client reflections|Explore depression|Explore relationship|Low-cost care/i);
-  assert.match(home, /CAD \$145 for 50 minutes/);
-  assert.match(read('/low-cost-counselling-bc/').replace(/<[^>]+>/g, ' '), /CAD \$190\s+·\s+90 minutes/);
+  assert.match(home, /CAD \$145/);
+  const fees = read('/low-cost-counselling-bc/').replace(/<[^>]+>/g, ' ');
+  assert.match(fees, /CAD \$145\s+·\s+50 minutes/);
+  assert.match(fees, /CAD \$190\s+·\s+90 minutes/);
 });
 
 test('article publishing requires reviewed content, honest dates and working related pages', () => {
@@ -91,7 +93,7 @@ test('raw HTML leads with the main H1, has a sequential outline and keeps the me
     assert.equal(headings[0], 1, route);
     assert.equal(headings.filter(level => level === 1).length, 1, route);
     headings.slice(1).forEach((level, i) => assert.ok(level <= headings[i] + 1, route));
-    assert.match(html, /<dialog\b[^>]*aria-label="Explore Unravel Counselling"/);
+    assert.match(html, /<dialog\b[^>]*aria-label="Explore Unravel Counselling"|<div class="site-menu" id="site-menu" role="dialog"[^>]*aria-label="Site menu"/, route);
     const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
     assert.match(main, /<h1\b/);
     if (PAGE_PATHS.includes(route)) {

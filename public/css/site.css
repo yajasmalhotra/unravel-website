@@ -117,7 +117,7 @@ button { font: inherit; color: inherit; }
 
 /* Every button on the site shares this behaviour: a 1px outline that fills
    with ink on hover over .6s. Only size changes between them. */
-.btn, .btn-book, .site-menu__links .menu-book {
+.btn, .btn-book, .site-menu__links .menu-book, .uc-analytics button {
   --btn-ink: var(--charcoal);
   --btn-paper: var(--ivory);
   display: inline-flex; align-items: center; justify-content: center;
@@ -127,8 +127,8 @@ button { font: inherit; color: inherit; }
   line-height: 1.2; text-decoration: none; text-align: center; white-space: nowrap;
   transition: background-color .6s var(--ease), color .6s var(--ease), border-color .6s var(--ease);
 }
-.btn:hover, .btn-book:hover, .site-menu__links .menu-book:hover,
-.btn:focus-visible, .btn-book:focus-visible {
+.btn:hover, .btn-book:hover, .site-menu__links .menu-book:hover, .uc-analytics button:hover,
+.btn:focus-visible, .btn-book:focus-visible, .uc-analytics button:focus-visible {
   background: var(--btn-ink); color: var(--btn-paper);
 }
 .btn { min-height: 50px; padding: 0 30px; font-size: var(--fs-small); }
@@ -492,6 +492,17 @@ html:not(.js) .acc__a p { opacity: 1; }
 .footer-bottom span { margin-right: auto; }
 .footer-bottom__btn { background: none; border: 0; padding: 0; color: inherit; cursor: pointer; font-size: inherit; transition: color .4s; }
 .footer-bottom__btn:hover { color: var(--ink); }
+
+/* Analytics consent panel (added by /traffic.js when analytics is configured) */
+.uc-analytics:not([hidden]) {
+  position: fixed; z-index: 70; left: 20px; bottom: 20px;
+  max-width: min(25rem, calc(100vw - 40px));
+  padding: 22px 24px;
+  background: var(--ivory); border: 1px solid var(--hair-strong);
+  color: var(--text); font-size: var(--fs-small); line-height: 1.55;
+}
+.uc-analytics p { margin: 0 0 16px; }
+.uc-analytics button { min-height: 40px; padding: 0 20px; font-size: var(--fs-micro); cursor: pointer; }
 @media (min-width: 900px) { .site-footer__grid { grid-template-columns: 1.3fr 1.2fr 1fr; } }
 
 /* =========================================================================

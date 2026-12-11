@@ -75,10 +75,10 @@ test('every published page exposes the same direct consultation booking action',
   const pages = [path.join(PROJECT_ROOT, 'index.html'), ...publicPages];
   for (const file of pages) {
     const html = readFileSync(file, 'utf8');
-    const booking = [...html.matchAll(/<a class="uc-book" href="([^"]+)">([^<]+)/g)];
+    const booking = [...html.matchAll(/<a class="(?:uc-book|btn-book)" href="([^"]+)">([^<]+)/g)];
     assert.equal(booking.length, 1, `${file} has one header booking action`);
     assert.equal(booking[0][1], JANE_BOOKING_URL, `${file} booking destination`);
     assert.match(booking[0][2], /Book a consultation/, file);
-    assert.ok(html.includes('<dialog class="uc-menu"'), `${file} has the mobile menu`);
+    assert.ok(html.includes('<dialog class="uc-menu"') || html.includes('<div class="site-menu" id="site-menu"'), `${file} has the mobile menu`);
   }
 });

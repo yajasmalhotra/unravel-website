@@ -30,7 +30,7 @@ export const PRACTICE = Object.freeze({
   // are memberships, not certifications; the copy and the markup must keep that
   // distinction, and no certification may be claimed before it is granted.
   memberships: Object.freeze([
-    'British Columbia Association of Clinical Counsellors (BCACC)',
+    'BC Association of Clinical Counsellors (BCACC)',
     'Canadian Counselling and Psychotherapy Association (CCPA)'
   ]),
   social: Object.freeze({
