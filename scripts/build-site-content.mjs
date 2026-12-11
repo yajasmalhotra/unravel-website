@@ -197,7 +197,7 @@ export async function buildSiteContent() {
     if (page.path === '/counsellor/') html = html.replace(/<!-- training-details:start -->[\s\S]*?<!-- training-details:end -->/, `<!-- training-details:start --><div class="training-list">${Object.values(TRAINING).map(training => `<article><h3>${esc(training.title)}</h3><p><a href="${esc(training.source)}">${esc(training.provider)}</a> · ${esc(training.trainers)}</p><p>${esc(training.detail)}</p></article>`).join('')}</div><!-- training-details:end -->`);
     await writeIfChanged(file, syncPage(html, page));
   }
-  for (const file of ['public/404.html', 'public/art-sources.html']) {
+  for (const file of ['public/404.html']) {
     const html = await readFile(new URL(file, root), 'utf8');
     if (!isStaticPage(html)) await writeIfChanged(file, syncPage(html));
   }

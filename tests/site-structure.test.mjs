@@ -31,7 +31,7 @@ test('retained pages have unique, accurate search metadata and one primary headi
 });
 
 test('every internal navigation, content, asset and fragment target exists without a redirect', () => {
-  const pages = [...PAGE_PATHS.map(path => [path, read(path)]), ...['/404.html', '/art-sources.html'].map(path => [path, readFileSync(`${root}public${path}`, 'utf8')])];
+  const pages = [...PAGE_PATHS.map(path => [path, read(path)]), ...['/404.html'].map(path => [path, readFileSync(`${root}public${path}`, 'utf8')])];
   const ids = new Map(pages.map(([path, html]) => [path, new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]))]));
   for (const [source, html] of pages) {
     for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
@@ -87,7 +87,7 @@ test('article publishing requires reviewed content, honest dates and working rel
 });
 
 test('raw HTML leads with the main H1, has a sequential outline and keeps the menu named', () => {
-  for (const route of [...PAGE_PATHS, '/art-sources.html', '/404.html']) {
+  for (const route of [...PAGE_PATHS, '/404.html']) {
     const html = route.endsWith('.html') ? readFileSync(root + 'public' + route, 'utf8') : read(route);
     const headings = [...html.matchAll(/<h([1-6])\b[^>]*>/gi)].map(match => Number(match[1]));
     assert.equal(headings[0], 1, route);

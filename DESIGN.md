@@ -352,7 +352,7 @@ This keeps the current structure on `--graphite`:
 1. **Intro:** the wordmark, then "OCD and anxiety counselling. / Online, for adults across British Columbia."
 2. **Directory:** two columns of five links: OCD Therapy, Anxiety Counselling, ACT, ERP, EMDR / What to expect, Counsellor, Fees, OCD types, Blog.
 3. **Contact:** Book a free consultation, (825) 435-7577, Contact, theekshitha@unravelcounselling.com.
-4. **Bottom row:** © 2026 Unravel Counselling · Instagram · Privacy · Artwork credits · Analytics preferences.
+4. **Bottom row:** © 2026 Unravel Counselling · Instagram · Privacy · Analytics preferences.
 
 The closing painting (G) runs directly into the footer, with no rule between them.
 

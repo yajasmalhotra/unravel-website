@@ -211,7 +211,7 @@ test('preview serves discovery files and static assets with a trailing separator
   const { routingMiddleware } = await import('../scripts/preview-routing.mjs');
   const { fileURLToPath } = await import('node:url');
   const handler = routingMiddleware({ publicRoot: fileURLToPath(new URL('../public/', import.meta.url)) });
-  for (const url of ['/llms.txt', '/sitemap.xml', '/assets/unravel-logo.webp', '/art-sources.html']) {
+  for (const url of ['/llms.txt', '/sitemap.xml', '/assets/unravel-logo.webp', '/404.html']) {
     let served = false;
     await handler({ url, headers: {} }, { setHeader() {} }, () => { served = true; });
     assert.equal(served, true, url);
