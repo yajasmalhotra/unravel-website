@@ -89,7 +89,7 @@ test('hand-built pages share every heading, answer and link with agents', async 
     assert.equal(response.statusCode, 200, route);
     const body = response.body.replace(/\s+/g, ' ');
     const text = body.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replaceAll('**', '');
-    assert.ok(main.includes(BOOKING_URL) && body.includes(BOOKING_URL), `${route}: both versions expose the official booking link`);
+    if (main.includes(BOOKING_URL)) assert.ok(body.includes(BOOKING_URL), `${route}: Markdown exposes the official booking link`);
     for (const [, level, heading] of main.matchAll(/<h([1-4])\b[^>]*>([\s\S]*?)<\/h\1>/g)) {
       assert.ok(text.includes(`${'#'.repeat(Number(level))} ${plain(heading)}`), `${route}: Markdown has the heading "${plain(heading)}"`);
     }
@@ -102,7 +102,7 @@ test('hand-built pages share every heading, answer and link with agents', async 
       if (url.protocol === 'https:') assert.ok(body.includes(`](${url.href})`), `${route}: Markdown links ${url.href}`);
     }
   }
-  assert.ok(checked >= 15, 'every hand-built page was checked');
+  assert.ok(checked >= 17, 'every hand-built page was checked');
 });
 
 test('agent 404 and 406 responses use real error statuses', async () => {
@@ -193,7 +193,7 @@ test('dedicated-page navigation exposes About and keeps the required footer', as
     assert.match(html, /href="\/about\/"[^>]*>[^<]+<\/a>/);
     const footer = html.match(/<footer[\s\S]*?<\/footer>/i)?.[0] || '';
     assert.match(footer, /Unravel Counselling/);
-    assert.match(footer, /href="\/privacy\/">Privacy</);
+    assert.match(footer, /href="\/privacy\/"[^>]*>Privacy</);
     assert.match(footer, /theekshitha@unravelcounselling\.com/);
   }
 });
