@@ -1,6 +1,6 @@
 # Unravel Counselling website
 
-A static, crawlable website served and built with Vite. The active homepage is `index.html`; retained pages are in `public/`. The earlier React source in `src/` is not loaded by the current site and has been preserved.
+A static, crawlable website served and built with Vite. The homepage is `index.html` and the other pages are in `public/`. Pages marked `data-static-page` are hand-built and kept as written by the build; their Markdown versions are generated from them.
 
 ## Current structure
 
