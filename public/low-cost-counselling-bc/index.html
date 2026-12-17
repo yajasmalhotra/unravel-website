@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Counselling Fees &amp; Sliding-Scale Options in BC | Unravel</title>
-  <meta name="description" content="Online counselling: $145 for 50 minutes or $190 for 90 minutes. Limited low-cost or sliding-scale options may be available. Free 20-minute consultation.">
+  <meta name="description" content="Plan online counselling costs in BC. Estimate monthly fees at $145 for 50 minutes or $190 for 90 minutes. Check sliding-scale options and insurance questions.">
   <link rel="canonical" href="https://unravelcounselling.com/low-cost-counselling-bc/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Unravel Counselling">
   <meta property="og:locale" content="en_CA">
   <meta property="og:title" content="Counselling Fees &amp; Sliding-Scale Options in BC | Unravel">
-  <meta property="og:description" content="Online counselling: $145 for 50 minutes or $190 for 90 minutes. Limited low-cost or sliding-scale options may be available. Free 20-minute consultation.">
+  <meta property="og:description" content="Plan online counselling costs in BC. Estimate monthly fees at $145 for 50 minutes or $190 for 90 minutes. Check sliding-scale options and insurance questions.">
   <meta property="og:url" content="https://unravelcounselling.com/low-cost-counselling-bc/">
   <meta property="og:image" content="https://unravelcounselling.com/assets/unravel-social.jpg">
   <meta property="og:image:alt" content="Blue sky artwork for Unravel Counselling">
@@ -75,6 +75,7 @@
         },
         "author": {
           "@type": "Person",
+          "@id": "https://unravelcounselling.com/counsellor/#person",
           "name": "Theekshitha Vadladi",
           "url": "https://unravelcounselling.com/counsellor/"
         }
@@ -82,6 +83,7 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="/css/fee-estimate.css">
 </head>
 <body class="page-fees">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -180,7 +182,26 @@
           <div><dt>Individual session</dt><dd>CAD $145 · 50 minutes</dd></div>
           <div><dt>Extended session</dt><dd>CAD $190 · 90 minutes</dd></div>
         </dl>
-        <p class="glance__note">Limited low-cost or sliding-scale options may be available. <a class="link" href="/low-cost-counselling-bc/">Fees and insurance information</a></p>
+        <p class="glance__note">Limited low-cost or sliding-scale options may be available. <a class="link" href="#estimate">Estimate your fees</a> or <a class="link" href="#insurance">check insurance questions</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="estimate" aria-labelledby="estimate-title">
+      <div class="wrap rail">
+        <div class="rail__head">
+          <h2 id="estimate-title">What might a month of counselling cost?</h2>
+        </div>
+        <div class="rail__body prose">
+          <p>Two 50-minute appointments cost CAD $290. Three 50-minute sessions and one 90-minute session cost CAD $625. These examples use Unravel’s standard rates. You can discuss timing and frequency on the free call.</p>
+          <div class="estimate" data-fees hidden>
+            <div class="estimate__choices">
+              <label>50-minute sessions<select id="count-standard" data-rate="145"></select></label>
+              <label>90-minute sessions<select id="count-extended" data-rate="190"></select></label>
+            </div>
+            <div class="estimate__total">Estimated monthly fees <output for="count-standard count-extended" aria-live="polite" aria-atomic="true"></output></div>
+          </div>
+          <p>The estimate is before any reimbursement or reduced fee. <a class="link" href="#insurance">What to ask your insurer</a>.</p>
+        </div>
       </div>
     </section>
 
@@ -220,7 +241,7 @@
               </button>
             </h3>
             <div class="acc__a" id="fee-faq-1" role="region" aria-label="Answer">
-              <div><p>No. The individual rates apply: CAD $145 for 50 minutes or CAD $190 for a 90-minute extended appointment.</p></div>
+              <div><p>No. The same rates apply to <a class="link" href="/ocd-therapy-vancouver/">OCD counselling</a> and <a class="link" href="/erp-therapy-bc/">ERP sessions</a>. A 50-minute session costs CAD $145 and a 90-minute session costs CAD $190.</p></div>
             </div>
           </div>
           <div class="acc-item">
@@ -314,5 +335,6 @@
   </footer>
 
   <script src="/js/site.js?v=11" defer></script>
+  <script src="/js/fee-estimate.js" defer></script>
 </body>
 </html>
