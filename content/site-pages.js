@@ -29,12 +29,12 @@ export const PAGES = [
         "https://unravelcounselling.janeapp.com/#staff_member/1"
       ]
     ],
-    "lastModified": "2026-12-11"
+    "lastModified": "2026-12-16"
   },
   {
     "path": "/ocd-therapy-vancouver/",
-    "title": "OCD Therapy in Vancouver & Online Across BC | Unravel Counselling",
-    "description": "Specialized online OCD therapy for adults in Vancouver and across BC. ERP and ACT for intrusive thoughts, checking and reassurance loops. Free 20-min consult.",
+    "title": "OCD Therapy in Vancouver | Online ERP & ACT | Unravel",
+    "description": "Online OCD therapy for adults in Vancouver and across BC. ERP and ACT for intrusive thoughts, checking and mental rituals. $145 for 50 minutes. Free 20-min call.",
     "h1": "OCD Therapy in Vancouver and Online Across BC",
     "summary": "Individual online OCD counselling with Theekshitha Vadladi for adults across BC, with ERP for mental checking, reassurance seeking and other compulsions.",
     "detail": "Unravel offers online individual OCD counselling for clients aged 18 and over who are physically in British Columbia. Exposure and response prevention (ERP) addresses visible and mental compulsions. Acceptance and commitment therapy (ACT) supports the work. The free 20-minute phone or video consultation covers counselling fit and practical questions. The page explains early sessions, questions to ask a provider, and options for people seeking formal assessment or other support.",
@@ -65,7 +65,7 @@ export const PAGES = [
       ]
     ],
     "serviceType": "OCD counselling with Exposure and Response Prevention",
-    "lastModified": "2026-12-11"
+    "lastModified": "2026-12-16"
   },
   {
     "path": "/erp-therapy-bc/",
@@ -101,7 +101,7 @@ export const PAGES = [
       ]
     ],
     "serviceType": "Exposure and Response Prevention (ERP) for OCD",
-    "lastModified": "2026-12-11"
+    "lastModified": "2026-12-16"
   },
   {
     "path": "/anxiety-counselling-bc/",
@@ -161,7 +161,7 @@ export const PAGES = [
       ]
     ],
     "serviceType": "Acceptance and Commitment Therapy (ACT)",
-    "lastModified": "2026-12-11"
+    "lastModified": "2026-12-16"
   },
   {
     "path": "/emdr-therapy-bc/",
@@ -194,7 +194,7 @@ export const PAGES = [
   {
     "path": "/low-cost-counselling-bc/",
     "title": "Counselling Fees & Sliding-Scale Options in BC | Unravel",
-    "description": "Online counselling: $145 for 50 minutes or $190 for 90 minutes. Limited low-cost or sliding-scale options may be available. Free 20-minute consultation.",
+    "description": "Plan online counselling costs in BC. Estimate monthly fees at $145 for 50 minutes or $190 for 90 minutes. Check sliding-scale options and insurance questions.",
     "h1": "Counselling fees and sliding-scale options.",
     "summary": "Unravel’s individual counselling fees are CAD $145 for 50 minutes and CAD $190 for a 90-minute extended session. A 20-minute phone or video consultation is free.",
     "detail": "The individual rates apply to OCD and anxiety counselling, including ACT, ERP or EMDR where appropriate. Reduced-fee places are limited and can be discussed during the consultation if available; no reduced rate is guaranteed in advance. Before booking paid sessions, confirm with your insurer whether your plan covers sessions with a pre-licensed counsellor. Ask about payment, receipts and cancellation terms before a paid appointment. Sessions are virtual for adults aged 18+ physically in BC.",
@@ -216,13 +216,13 @@ export const PAGES = [
         "https://unravelcounselling.janeapp.com/#staff_member/1"
       ]
     ],
-    "lastModified": "2026-11-20"
+    "lastModified": "2026-12-16"
   },
   {
     "path": "/counsellor/",
     "title": "Meet Theekshitha Vadladi | OCD & Anxiety Counsellor, BC",
-    "description": "Online OCD and anxiety counselling across BC with Theekshitha Vadladi. Sessions in English, Telugu, Tamil and Hindi. Free 20-minute consultation.",
-    "h1": "Hi, I’m Theekshitha",
+    "description": "Meet Theekshitha Vadladi, a supervised pre-licensed counsellor in Vancouver. Explore ERP training, online OCD counselling and four session languages.",
+    "h1": "Meet Theekshitha Vadladi",
     "summary": "Theekshitha Vadladi is a pre-licensed mental health counsellor offering individual online OCD and anxiety counselling to adults in British Columbia.",
     "detail": "Theekshitha has completed all requirements for the Master of Arts (MA) in Counselling Psychology at Adler University; degree conferral is pending. Theekshitha holds a BA in Psychology from the University of British Columbia and practises as a pre-licensed mental health counsellor. Her approach uses ACT, with ERP for OCD and EMDR for anxiety and trauma where appropriate, with attention to culture and the person’s circumstances. Her completed courses and professional association memberships are listed on the profile. Clients are adults aged 18+ physically in BC. A free 20-minute consultation is available.",
     "links": [
@@ -247,7 +247,7 @@ export const PAGES = [
         "https://unravelcounselling.janeapp.com/#staff_member/1"
       ]
     ],
-    "lastModified": "2026-12-11"
+    "lastModified": "2026-12-16"
   },
   {
     "path": "/about/",
@@ -274,7 +274,7 @@ export const PAGES = [
         "/low-cost-counselling-bc/"
       ]
     ],
-    "lastModified": "2026-11-28"
+    "lastModified": "2026-12-16"
   },
   {
     "path": "/ocd-types/",
