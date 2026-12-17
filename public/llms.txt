@@ -22,7 +22,7 @@ Request a linked page with HTTP GET and the header `Accept: text/markdown` for i
 - [Acceptance and Commitment Therapy (ACT) in Vancouver and Online Across BC](https://unravelcounselling.com/act-therapy-bc/)
 - [EMDR therapy for Vancouver and BC.](https://unravelcounselling.com/emdr-therapy-bc/)
 - [Counselling fees and sliding-scale options.](https://unravelcounselling.com/low-cost-counselling-bc/)
-- [Hi, I’m Theekshitha](https://unravelcounselling.com/counsellor/)
+- [Meet Theekshitha Vadladi](https://unravelcounselling.com/counsellor/)
 - [What to expect from counselling at Unravel.](https://unravelcounselling.com/about/)
 - [Types of OCD: Common Themes and How They Show Up](https://unravelcounselling.com/ocd-types/)
 - [OCD and anxiety articles.](https://unravelcounselling.com/blog/)
