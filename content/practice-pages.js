@@ -1,4 +1,4 @@
-// Original practice-page content. MA requirements completed; degree conferral pending. Local preview only.
+// Original practice-page content. Local preview only.
 export const PRACTICE_PAGES = {
   "/counsellor/": {
     "label": "MEET YOUR COUNSELLOR",
@@ -33,7 +33,7 @@ export const PRACTICE_PAGES = {
           "I practise as a pre-licensed counsellor. If you plan to seek reimbursement, check your policy’s provider requirements before booking paid sessions. <a href=\"/low-cost-counselling-bc/\">See fees and insurance information.</a>"
         ],
         "items": [
-          "Completed all requirements for the Master of Arts (MA) in Counselling Psychology at Adler University. Degree conferral pending.",
+          "Master’s in Counselling Psychology, Adler University.",
           "BA in Psychology, University of British Columbia",
           "Memberships: British Columbia Association of Clinical Counsellors (BCACC) and Canadian Counselling and Psychotherapy Association (CCPA)"
         ]

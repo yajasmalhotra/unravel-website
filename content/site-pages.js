@@ -1,4 +1,4 @@
-// Search metadata and accurate page summaries. MA completion is described on the profile, with pending conferral.
+// Search metadata and accurate page summaries.
 export const PAGES = [
   {
     "path": "/",
@@ -224,7 +224,7 @@ export const PAGES = [
     "description": "Meet Theekshitha Vadladi, a supervised pre-licensed counsellor in Vancouver. Explore ERP training, online OCD counselling and four session languages.",
     "h1": "Meet Theekshitha Vadladi",
     "summary": "Theekshitha Vadladi is a pre-licensed mental health counsellor offering individual online OCD and anxiety counselling to adults in British Columbia.",
-    "detail": "Theekshitha has completed all requirements for the Master of Arts (MA) in Counselling Psychology at Adler University; degree conferral is pending. Theekshitha holds a BA in Psychology from the University of British Columbia and practises as a pre-licensed mental health counsellor. Her approach uses ACT, with ERP for OCD and EMDR for anxiety and trauma where appropriate, with attention to culture and the person’s circumstances. Her completed courses and professional association memberships are listed on the profile. Clients are adults aged 18+ physically in BC. A free 20-minute consultation is available.",
+    "detail": "Theekshitha has a master’s in Counselling Psychology from Adler University. Theekshitha holds a BA in Psychology from the University of British Columbia and practises as a pre-licensed mental health counsellor. Her approach uses ACT, with ERP for OCD and EMDR for anxiety and trauma where appropriate, with attention to culture and the person’s circumstances. Her completed courses and professional association memberships are listed on the profile. Clients are adults aged 18+ physically in BC. A free 20-minute consultation is available.",
     "links": [
       [
         "About the practice",
