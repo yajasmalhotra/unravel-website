@@ -128,20 +128,17 @@ test('professional memberships are marked up as memberships, not certifications'
   for (const name of PRACTICE.memberships) assert.ok(profile.includes(name.split(' (')[0]), `profile states ${name}`);
 });
 
-// The owner wants the master's mentioned as completed, never as conferred.
-test('the master’s degree is always described with conferral pending', () => {
-  const mention = /master(?:’|')s|Master of Arts|\bMA\b/g;
-  const qualified = /completed (?:a master(?:’|')s|an MA) in Counselling Psychology \((?:degree )?conferral pending\)/g;
-  const conferred = /Theekshitha Vadladi,?\s+M\.?A\.?\b|holds a master(?:’|')s|master(?:’|')s degree in/i;
+test('education wording is current and separate from professional registration', () => {
+  const stale = /conferral|awaiting graduation|degree (?:is )?pending|not yet (?:been )?awarded|completed all requirements for the master/i;
   const guide = readFileSync(`${root}public/llms-full.txt`, 'utf8');
   for (const [name, text] of [...PAGE_PATHS.map(path => [path, decode(read(path))]), ['llms-full.txt', guide]]) {
-    assert.doesNotMatch(text, conferred, `${name}: must not imply degree conferral`);
-    assert.equal((text.match(mention) || []).length, (text.match(qualified) || []).length, `${name}: every mention says conferral is pending`);
+    assert.doesNotMatch(text, stale, `${name}: outdated degree wording`);
+    assert.doesNotMatch(text, /Theekshitha Vadladi,?\s+M\.?A\.?\b/i);
   }
-  const stated = new RegExp(qualified.source, 'i');
-  assert.match(read('/counsellor/'), stated);
-  assert.match(read('/counsellor/'), /pre-licensed/i);
-  assert.match(guide, stated, 'machine summary states the pending conferral');
+  for (const text of [decode(read('/counsellor/')), guide]) {
+    assert.match(text, /master[’']s in Counselling Psychology/i);
+    assert.match(text, /pre-licensed/i);
+  }
 });
 
 test('every page and article publisher describe the same online practice and confirmed locality', () => {
